@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import Icon from './Icon';
 import { whatsappLink, site } from '@/config/site';
+import { messages } from '@/config/messages';
 
 const BANDS = [
   { max: 18.5, label: 'Underweight', tip: 'Focus on strength training and eating enough to build healthy weight.' },
@@ -18,7 +19,7 @@ export default function BmiCalculator() {
   const bmi = valid ? kg / (hm * hm) : null;
   const band = bmi ? BANDS.find(b => bmi < b.max) : null;
   const pos = bmi ? Math.min(100, Math.max(0, ((bmi - 14) / (40 - 14)) * 100)) : 0;
-  const msg = bmi ? `Hi ${site.name}! My BMI is ${bmi.toFixed(1)} (${band.label}). I'd like help with a training plan.` : undefined;
+  const msg = bmi ? messages.bmi(bmi.toFixed(1), band.label) : undefined;
 
   return (
     <div className="bmi">

@@ -4,6 +4,7 @@ import Icon from '@/components/Icon';
 import { PageHero, CtaBand } from '@/components/ui';
 import { services, getService } from '@/data/services';
 import { site, whatsappLink, callLink } from '@/config/site';
+import { messages } from '@/config/messages';
 
 export const generateStaticParams = () => services.map(s => ({ slug: s.slug }));
 export const dynamicParams = false;
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }) {
 export default async function Service({ params }) {
   const s = getService((await params).slug);
   if (!s) notFound();
-  const msg = `Hi ${site.name}! I'd like to know more about ${s.name}.`;
+  const msg = messages.service(s.name);
   return (
     <>
       <PageHero title={s.name} sub={s.short} crumb="Programs" />
@@ -43,7 +44,7 @@ export default async function Service({ params }) {
           </aside>
         </div>
       </section>
-      <CtaBand title={`Try ${s.name} free`} message={`Hi ${site.name}! I'd like to book a free trial for ${s.name}.`} />
+      <CtaBand title={`Try ${s.name} free`} message={messages.serviceTrial(s.name)} />
     </>
   );
 }

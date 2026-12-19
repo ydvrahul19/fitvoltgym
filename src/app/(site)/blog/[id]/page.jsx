@@ -6,6 +6,7 @@ import TrialPass from '@/components/TrialPass';
 import { getPost, safeListPosts } from '@/lib/db';
 import { cleanHtml, readMinutes } from '@/lib/sanitize';
 import { site, whatsappLink } from '@/config/site';
+import { messages } from '@/config/messages';
 
 export const dynamic = 'force-dynamic';
 
@@ -46,7 +47,7 @@ export default async function Article({ params }) {
           <div className="prose" dangerouslySetInnerHTML={{ __html: cleanHtml(p.content) }} />
           <div className="art-share">
             <Link href="/blog" className="btn btn-outline-ink">← All articles</Link>
-            <a className="btn btn-wa" target="_blank" rel="noopener" href={whatsappLink(`Hi ${site.name}! I read "${p.title}" on your website and have a question.`)}>
+            <a className="btn btn-wa" target="_blank" rel="noopener" href={whatsappLink(messages.blog(p.title))}>
               <Icon name="whatsapp" size={20} /> Ask a coach
             </a>
           </div>

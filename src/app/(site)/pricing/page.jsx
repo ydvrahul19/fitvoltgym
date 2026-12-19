@@ -5,6 +5,7 @@ import TrialPass from '@/components/TrialPass';
 import { PageHero, SectionHead, CtaBand, Faq } from '@/components/ui';
 import { faqs } from '@/data/content';
 import { site, whatsappLink } from '@/config/site';
+import { messages } from '@/config/messages';
 
 export const metadata = { title: 'Membership prices', description: `${site.name} launch offer: 1, 3, 6 and 12 month memberships. First 50 members save up to ₹4,000.` };
 
@@ -17,7 +18,7 @@ export default function Pricing() {
           <Plans />
           <div className="pt-note">
             <div><b>Personal training &amp; diet plans</b><span>Ask about one-to-one coaching and diet guidance for your goal.</span></div>
-            <a className="btn btn-outline-ink" target="_blank" rel="noopener" href={whatsappLink(`Hi ${site.name}! I'd like to know about personal training and diet plans.`)}><Icon name="whatsapp" size={18} /> Ask on WhatsApp</a>
+            <a className="btn btn-outline-ink" target="_blank" rel="noopener" href={whatsappLink(messages.ptDiet)}><Icon name="whatsapp" size={18} /> Ask on WhatsApp</a>
           </div>
         </div>
       </section>

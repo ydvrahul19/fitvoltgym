@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Icon from './Icon';
 import { banners } from '@/data/banners';
 import { site, whatsappLink, trialMessage } from '@/config/site';
+import { messages } from '@/config/messages';
 
 const DELAY = 5500; // ms each slide stays on screen
 const n = banners.length;
@@ -70,7 +71,7 @@ export default function HeroSlider() {
           {slides.map((b, i) => {
             const isClone = i === n;
             const on = i === pos;
-            const msg = b.cta.message === 'trial' ? trialMessage : `Hi ${site.name}! ${b.cta.message}`;
+            const msg = messages[b.cta.message] || trialMessage;
             return (
               <div key={i} className={`slide ${on ? 'on' : ''}`} role="group" aria-roledescription="slide"
                 aria-label={`${(i % n) + 1} of ${n}`} aria-hidden={!on || isClone ? true : undefined} inert={!on || isClone ? true : undefined}>

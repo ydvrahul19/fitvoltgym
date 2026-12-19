@@ -1,5 +1,6 @@
 // Home page banner slides (auto-scrolls). To use your own gym photos, put them in /public/images
 // (e.g. banner-1.jpg) and set image: '/images/banner-1.jpg'.
+// cta.message = a message name from src/config/messages.js
 // Current photos are free stock photos from Pexels (pexels.com/license: free for commercial use).
 const px = (id, w) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
 const photo = id => ({ src: px(id, 1920), srcSet: [960, 1440, 1920, 2560].map(w => `${px(id, w)} ${w}w`).join(', ') });
@@ -20,7 +21,7 @@ export const banners = [
     kicker: 'Personal training',
     lines: ['Your coach.', 'Your plan.'],
     text: 'One-to-one sessions built around your body, your goal and your schedule.',
-    cta: { label: 'Ask about PT', message: "I'd like to know more about personal training." },
+    cta: { label: 'Ask about PT', message: 'personalTraining' },
     link: { href: '/services/personal-training', label: 'How it works' },
   },
   {
@@ -29,7 +30,7 @@ export const banners = [
     kicker: 'HIIT & functional',
     lines: ['Sweat more.', 'Stress less.'],
     text: 'Rowers, ropes, kettlebells and sleds in fast, fun, coach-led circuits.',
-    cta: { label: 'Try a class free', message: "I'd like to try a HIIT / functional class." },
+    cta: { label: 'Try a class free', message: 'hiit' },
     link: { href: '/schedule', label: 'See activities' },
   },
   {
@@ -38,7 +39,7 @@ export const banners = [
     kicker: 'Everyone belongs',
     lines: ['Strong is', 'for everyone.'],
     text: 'Friendly coaches, Zumba and yoga classes, and a welcoming floor for every age and level.',
-    cta: { label: 'Join FitVolt', message: "I'd like to join. Please share membership details." },
+    cta: { label: 'Join FitVolt', message: 'join' },
     link: { href: '/pricing', label: 'See plans' },
   },
   {
@@ -47,7 +48,7 @@ export const banners = [
     kicker: 'Open Mon – Sat, 5 AM – 11 PM',
     lines: ['Train on', 'your time.'],
     text: 'Early morning or late night, Monday to Saturday in Kanakpura, Jaipur. Sessions are arranged around you.',
-    cta: { label: 'WhatsApp us', message: "I'd like to visit the gym. What's the best time to come?" },
+    cta: { label: 'WhatsApp us', message: 'visit' },
     link: { href: '/contact', label: 'Get directions' },
   },
 ];

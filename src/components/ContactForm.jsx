@@ -22,17 +22,22 @@ export default function ContactForm() {
     setErr(er);
     if (Object.keys(er).length) return;
 
+    const row = (label, v) => (v ? `${label}: *${v}*` : null);
     const lines = [
-      `Hi ${site.name}! New enquiry from the website:`, '',
-      `Name: ${f.name.trim()}`,
-      `Phone: ${f.phone.trim()}`,
-      f.email && `Email: ${f.email.trim()}`,
-      f.program && `Interested in: ${f.program}`,
-      f.goal && `Goal: ${f.goal}`,
-      f.time && `Preferred time: ${f.time}`,
-      f.message.trim() && `Message: ${f.message.trim()}`,
-    ].filter(x => x !== false && x !== undefined && x !== '');
-    const url = whatsappLink(lines.join('\n').replace('\n\n\n', '\n\n'));
+      `Hi ${site.name}! 👋`,
+      `I'm interested in joining and filled the enquiry form on your website 💪`,
+      '',
+      row('👤 Name', f.name.trim()),
+      row('📞 Phone', f.phone.trim()),
+      row('✉️ Email', f.email.trim()),
+      row('🏋️ Interested in', f.program),
+      row('🎯 Goal', f.goal),
+      row('🕒 Preferred time', f.time),
+      f.message.trim() ? `💬 ${f.message.trim()}` : null,
+      '',
+      'Please share the details and the launch offer. Looking forward to your reply!',
+    ].filter(x => x !== null);
+    const url = whatsappLink(lines.join('\n'));
     setLink(url);
     window.location.href = url; // opens the WhatsApp app on phones, WhatsApp Web on computers
   }

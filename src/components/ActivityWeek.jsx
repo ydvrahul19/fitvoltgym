@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import Icon from './Icon';
 import { days, OPEN_DAYS, activities } from '@/data/content';
 import { site, whatsappLink } from '@/config/site';
+import { messages } from '@/config/messages';
 
 // Week view (Mon–Sat open, Sunday off) + activities with flexible timing.
 export default function ActivityWeek() {
@@ -29,7 +30,7 @@ export default function ActivityWeek() {
           <h3>No fixed timetable</h3>
           <p>All activities run <b>Monday to Saturday</b>. Timings aren’t fixed: sessions are arranged as members come in. Tell us when you’d like to come and a coach will plan your session. <b>Sunday is off.</b></p>
         </div>
-        <a className="btn btn-wa" target="_blank" rel="noopener" href={whatsappLink(`Hi ${site.name}! I'd like to come in for a session. What time works?`)}><Icon name="whatsapp" size={18} /> Plan my session</a>
+        <a className="btn btn-wa" target="_blank" rel="noopener" href={whatsappLink(messages.planSession)}><Icon name="whatsapp" size={18} /> Plan my session</a>
       </div>
 
       <ul className="acts">
@@ -40,7 +41,7 @@ export default function ActivityWeek() {
             <p>{a.text}</p>
             <span className="act-when"><Icon name="calendar" size={16} /> Mon – Sat · Flexible timing</span>
             <a className="btn btn-ghost btn-sm" target="_blank" rel="noopener"
-              href={whatsappLink(`Hi ${site.name}! I'd like to join ${a.name}. When can I come in?`)}>Reserve a slot</a>
+              href={whatsappLink(messages.reserve(a.name))}>Reserve a slot</a>
           </li>
         ))}
       </ul>

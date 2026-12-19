@@ -1,5 +1,6 @@
 import Icon from './Icon';
 import { site, callLink, whatsappLink } from '@/config/site';
+import { messages } from '@/config/messages';
 
 export default function MapBlock() {
   const a = site.address;
@@ -13,7 +14,7 @@ export default function MapBlock() {
         <p><Icon name="phone" size={18} /> <a href={callLink()}>{site.phone}</a></p>
         <div className="row-btns">
           <a className="btn btn-red" href={a.mapLink} target="_blank" rel="noopener"><Icon name="pin" size={18} /> Get directions</a>
-          <a className="btn btn-ghost" href={whatsappLink(`Hi ${site.name}! I'm planning to visit. What's a good time to come?`)} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> Ask before visiting</a>
+          <a className="btn btn-ghost" href={whatsappLink(messages.visit)} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> Ask before visiting</a>
         </div>
       </div>
     </div>

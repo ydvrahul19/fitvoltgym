@@ -5,6 +5,7 @@ import MapBlock from '@/components/MapBlock';
 import { LogoMark } from '@/components/Logo';
 import { SectionHead, Faq } from '@/components/ui';
 import { site, callLink, whatsappLink, trialMessage, launchOffer } from '@/config/site';
+import { messages } from '@/config/messages';
 
 export const metadata = {
   title: 'Free trial session',
@@ -70,7 +71,7 @@ export default function FreeTrial() {
             <Icon name="buddy" size={40} />
             <h3 className="display">Better with a buddy</h3>
             <p>Training with a friend keeps you consistent. Bring someone to your trial and ask about our Buddy Program.</p>
-            <a className="btn btn-red" target="_blank" rel="noopener" href={whatsappLink(`Hi ${site.name}! I'd like to book a FREE trial for 2 people (Buddy Program).`)}><Icon name="whatsapp" size={18} /> Book a trial for two</a>
+            <a className="btn btn-red" target="_blank" rel="noopener" href={whatsappLink(messages.buddyTrial)}><Icon name="whatsapp" size={18} /> Book a trial for two</a>
           </div>
         </div>
       </section>

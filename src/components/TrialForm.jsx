@@ -27,14 +27,18 @@ export default function TrialForm() {
     if (Object.keys(er).length) return;
     const when = f.day === 'Pick a date' ? new Date(f.date + 'T00:00').toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' }) : f.day;
     const msg = [
-      `Hi ${site.name}! I'd like to book my FREE TRIAL ⚡`, '',
-      `Name: ${f.name.trim()}`,
-      `Phone: ${f.phone.trim()}`,
-      `Day: ${when}`,
-      `Time: ${f.slot}`,
-      f.goal && `Goal: ${f.goal}`,
-      f.buddy && `I'm bringing a buddy too (Buddy Program)`,
-    ].filter(Boolean).join('\n');
+      `Hi ${site.name}! 👋`,
+      `I'd like to book my *FREE TRIAL* ⚡`,
+      '',
+      `👤 Name: *${f.name.trim()}*`,
+      `📞 Phone: *${f.phone.trim()}*`,
+      `📅 Day: *${when}*`,
+      `🕒 Time: *${f.slot}*`,
+      f.goal ? `🎯 Goal: *${f.goal}*` : null,
+      f.buddy ? `👯 I'm bringing a buddy too (Buddy Program)` : null,
+      '',
+      'Please confirm my slot. See you soon! 💪',
+    ].filter(x => x !== null).join('\n');
     const url = whatsappLink(msg);
     setLink(url);
     window.location.href = url;

@@ -2,6 +2,7 @@ import Icon from './Icon';
 import Benefits from './Benefits';
 import { plans } from '@/data/content';
 import { site, whatsappLink, launchOffer } from '@/config/site';
+import { messages } from '@/config/messages';
 
 export default function Plans({ showIncluded = true }) {
   return (
@@ -35,9 +36,7 @@ export default function Plans({ showIncluded = true }) {
               </>
             )}
             <a className={`btn ${p.best ? 'btn-red' : 'btn-outline-ink'} btn-block`} target="_blank" rel="noopener"
-              href={whatsappLink(launchOffer.active
-                ? `Hi ${site.name}! I'd like the ${p.name} launch offer (${p.price} instead of ${p.regular}). Is a spot still available in the first 50?`
-                : `Hi ${site.name}! I'd like to join the ${p.name} membership (${p.regular}).`)}>
+              href={whatsappLink(launchOffer.active ? messages.plan(p) : messages.planRegular(p))}>
               <Icon name="whatsapp" size={18} /> {launchOffer.active ? 'Claim launch price' : 'Join now'}
             </a>
           </div>

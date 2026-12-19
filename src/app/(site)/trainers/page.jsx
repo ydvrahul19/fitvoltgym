@@ -1,6 +1,7 @@
 import Coaches from '@/components/Coaches';
 import { PageHero, CtaBand } from '@/components/ui';
 import { site } from '@/config/site';
+import { messages } from '@/config/messages';
 
 export const metadata = { title: 'Trainers', description: `Meet the coaching team at ${site.name}.` };
 
@@ -14,7 +15,7 @@ export default function Trainers() {
           <p className="meta" style={{ marginTop: 24 }}>Sample team: add your coaches, roles and photos in <code>src/data/content.js</code>.</p>
         </div>
       </section>
-      <CtaBand title="Train with a coach" text="Ask about one-to-one personal training or join a coached group class." message={`Hi ${site.name}! I'd like to know more about personal training.`} />
+      <CtaBand title="Train with a coach" text="Ask about one-to-one personal training or join a coached group class." message={messages.personalTraining} />
     </>
   );
 }
