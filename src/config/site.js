@@ -11,8 +11,8 @@ export const site = {
 
   // WhatsApp and phone. Use the full number with country code and no + or spaces,
   // e.g. India: 91 + 10-digit mobile number.
-  whatsapp: '918094285616',
-  whatsappDisplay: '+91 80942 85616',
+  whatsapp: '917300408437',
+  whatsappDisplay: '+91 73004 08437',
   phone: '+91 73004 08437',           // Gym mobile: shown on the site and used for the Call buttons
   email: '',                          // Add your email to show it on the site, e.g. 'hello@fitvoltgym.in'
 

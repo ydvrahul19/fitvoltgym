@@ -5,7 +5,7 @@ Class schedule, Blog and Contact. It has floating WhatsApp and call buttons on e
 enquiry form opens WhatsApp with the visitor's details already typed in.
 
 FitVolt Gym · P.No 366, Vaishali West Rd, near Amaltas Apartment, Kanakpura, Jaipur 302034 · Open 5 AM–11 PM daily.
-WhatsApp / phone: +91 80942 85616. Prices, coach names and the class timetable are sample content to replace.
+WhatsApp / phone: +91 73004 08437. Prices, coach names and the class timetable are sample content to replace.
 
 ## Pages
 | URL | What's there |
@@ -27,7 +27,7 @@ Admin login: `Demo@123` / `Demo@123`. Change it with the `ADMIN_USER` and `ADMIN
 Open **`src/config/site.js`** and edit:
 - `name`, `shortName`, `tagline`: gym name (FitVolt Gym), used everywhere including the logo
 - `whatsapp`: your WhatsApp number **with country code and no + or spaces**, for example `919876543210`
-  (currently set to `918094285616`, i.e. +91 80942 85616)
+  (currently set to `917300408437`, i.e. +91 73004 08437)
 - `phone`, `email` (empty = hidden), `address`, `hours`, `social`
 
 Other content:
