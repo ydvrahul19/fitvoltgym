@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import Icon from './Icon';
 import { track } from './Analytics';
+import { scrollToError } from './formUtils';
 import { site, whatsappLink } from '@/config/site';
 import { services } from '@/data/services';
 
@@ -21,20 +22,20 @@ export default function ContactForm() {
     if (f.phone.replace(/\D/g, '').length < 10) er.phone = 'Please enter a valid 10-digit phone number.';
     if (f.email && !/^\S+@\S+\.\S+$/.test(f.email)) er.email = 'Please enter a valid email or leave it empty.';
     setErr(er);
-    if (Object.keys(er).length) return;
+    if (Object.keys(er).length) { scrollToError(e.currentTarget); return; }
 
     const row = (label, v) => (v ? `${label}: *${v}*` : null);
     const lines = [
-      `Hi ${site.name}! 👋`,
-      `I'm interested in joining and filled the enquiry form on your website 💪`,
+      `Hi ${site.name}!`,
+      `I'm interested in joining and filled the enquiry form on your website`,
       '',
-      row('👤 Name', f.name.trim()),
-      row('📞 Phone', f.phone.trim()),
-      row('✉️ Email', f.email.trim()),
-      row('🏋️ Interested in', f.program),
-      row('🎯 Goal', f.goal),
-      row('🕒 Preferred time', f.time),
-      f.message.trim() ? `💬 ${f.message.trim()}` : null,
+      row('Name', f.name.trim()),
+      row('Phone', f.phone.trim()),
+      row('Email', f.email.trim()),
+      row('Interested in', f.program),
+      row('Goal', f.goal),
+      row('Preferred time', f.time),
+      f.message.trim() ? `${f.message.trim()}` : null,
       '',
       'Please share the details and the launch offer. Looking forward to your reply!',
     ].filter(x => x !== null);

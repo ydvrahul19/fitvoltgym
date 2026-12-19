@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import Icon from './Icon';
 import { track } from './Analytics';
+import { scrollToError } from './formUtils';
 import { site, whatsappLink } from '@/config/site';
 
 const DAYS = ['Today', 'Tomorrow', 'Pick a date'];
@@ -23,20 +24,22 @@ export default function TrialForm() {
     if (!f.slot) er.slot = 'Pick a time that suits you.';
     if (f.day === 'Pick a date' && !f.date) er.date = 'Choose a date.';
     setErr(er);
-    if (Object.keys(er).length) return;
-    const when = f.day === 'Pick a date' ? new Date(f.date + 'T00:00').toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' }) : f.day;
+    if (Object.keys(er).length) { scrollToError(e.currentTarget); return; }
+    const fmt = d => d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+    const when = f.day === 'Pick a date' ? fmt(new Date(f.date + 'T00:00'))
+      : `${f.day} (${fmt(f.day === 'Today' ? new Date() : new Date(Date.now() + 864e5))})`;
     const msg = [
-      `Hi ${site.name}! 👋`,
-      `I'd like to book my *FREE TRIAL* ⚡`,
+      `Hi ${site.name}!`,
+      `I'd like to book my *FREE TRIAL*`,
       '',
-      `👤 Name: *${f.name.trim()}*`,
-      `📞 Phone: *${f.phone.trim()}*`,
-      `📅 Day: *${when}*`,
-      `🕒 Time: *${f.slot}*`,
-      f.goal ? `🎯 Goal: *${f.goal}*` : null,
-      f.buddy ? `👯 I'm bringing a buddy too (Buddy Program)` : null,
+      `Name: *${f.name.trim()}*`,
+      `Phone: *${f.phone.trim()}*`,
+      `Day: *${when}*`,
+      `Time: *${f.slot}*`,
+      f.goal ? `Goal: *${f.goal}*` : null,
+      f.buddy ? `I'm bringing a buddy too (Buddy Program)` : null,
       '',
-      'Please confirm my slot. See you soon! 💪',
+      'Please confirm my slot. See you soon!',
     ].filter(x => x !== null).join('\n');
     const url = whatsappLink(msg);
     setLink(url);

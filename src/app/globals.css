@@ -652,3 +652,7 @@ a.cinfo-card:hover { border-color: var(--ink); }
 /* Mobile menu open: solid header, hide floating buttons */
 html.menu-open .hdr { background: var(--black); backdrop-filter: none; -webkit-backdrop-filter: none; }
 html.menu-open .fab { display: none; }
+
+/* Floating buttons step aside while a form is visible */
+.fab { transition: opacity .25s, transform .25s; }
+.fab.fab-away { opacity: 0; transform: translateY(24px); pointer-events: none; }

@@ -20,7 +20,7 @@ export default function Analytics() {
       const href = a.getAttribute('href') || '';
       const label = ((a.textContent || '').trim() || a.getAttribute('aria-label') || '').slice(0, 60);
       const page = location.pathname;
-      if (href.includes('wa.me/')) track('whatsapp_click', { button: label, page });
+      if (href.includes('wa.me/') || href.includes('whatsapp.com/send')) track('whatsapp_click', { button: label, page });
       else if (href.startsWith('tel:')) track('call_click', { button: label, page });
       else if (href.includes('maps.app.goo.gl') || href.includes('google.com/maps')) track('directions_click', { button: label, page });
     };

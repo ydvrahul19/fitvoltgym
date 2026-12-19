@@ -40,19 +40,20 @@ export const site = {
 };
 
 // Message for the floating WhatsApp button and other general buttons.
-export const generalMessage = `Hi ${site.name}! 👋\nI found you on your website and I'm interested in joining 💪\n\nCould you please share:\n• Membership plans & the launch offer\n• A good time to visit the gym\n\nLooking forward to hearing from you!`;
+export const generalMessage = `Hi ${site.name}!\nI found you on your website and I'm interested in joining\n\nCould you please share:\n• Membership plans & the launch offer\n• A good time to visit the gym\n\nLooking forward to hearing from you!`;
 
 const digits = s => String(s).replace(/\D/g, '');
 
 // Builds a WhatsApp chat link with a ready-typed message.
 export function whatsappLink(message = generalMessage) {
-  return `https://wa.me/${digits(site.whatsapp)}?text=${encodeURIComponent(message)}`;
+  // api.whatsapp.com directly: the wa.me short link redirects and can garble special characters
+  return `https://api.whatsapp.com/send?phone=${digits(site.whatsapp)}&text=${encodeURIComponent(message)}`;
 }
 
 export const callLink = () => `tel:${String(site.phone).trim().startsWith('+') ? '+' : ''}${digits(site.phone)}`;
 
 // Message for every "Free trial" button.
-export const trialMessage = `Hi ${site.name}! 👋\nI'd like to book my *FREE trial session* ⚡\n\nPlease share the available slots. Excited to train with you! 💪`;
+export const trialMessage = `Hi ${site.name}!\nI'd like to book my *FREE trial session*\n\nPlease share the available slots. Excited to train with you!`;
 
 // Launch offer shown in the top bar, pricing and free-trial pages. Set active: false to hide it.
 export const launchOffer = { active: true, title: 'Launch offer', text: 'First 50 members only', maxSave: '₹4,000' };

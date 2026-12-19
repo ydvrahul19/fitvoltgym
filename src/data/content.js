@@ -60,3 +60,10 @@ export const faqs = [
   ['Do you offer diet plans?', 'Yes. Ask a coach about diet guidance and workout plans that fit your goal.'],
   ['What is the Buddy Program?', 'Join and train with a friend or partner. Ask us on WhatsApp for current Buddy Program details.'],
 ];
+
+// Kept empty for compatibility with older uploads (the Trainers page and old timetable were removed).
+// Safe to delete once src/app/(site)/trainers, src/components/Coaches.jsx and
+// src/components/ScheduleTable.jsx are deleted from GitHub.
+export const trainers = [];
+export const schedule = [];
+export const OPEN_DAYS = [0, 1, 2, 3, 4, 5, 6];
