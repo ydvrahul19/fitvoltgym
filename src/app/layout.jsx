@@ -9,6 +9,8 @@ export const metadata = {
   metadataBase: new URL(url),
   title: { default: `${site.name} | Gym, Personal Training & Group Classes`, template: `%s | ${site.name}` },
   description: site.description,
+  // Optional: Google Search Console HTML-tag verification (the DNS method needs nothing here)
+  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } } : {}),
   openGraph: { title: site.name, description: site.description, type: 'website', siteName: site.name },
 };
 

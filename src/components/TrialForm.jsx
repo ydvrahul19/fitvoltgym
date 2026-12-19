@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Icon from './Icon';
+import { track } from './Analytics';
 import { site, whatsappLink } from '@/config/site';
 
 const DAYS = ['Today', 'Tomorrow', 'Pick a date'];
@@ -41,6 +42,7 @@ export default function TrialForm() {
     ].filter(x => x !== null).join('\n');
     const url = whatsappLink(msg);
     setLink(url);
+    track('generate_lead', { form: 'free_trial', slot: f.slot, buddy: f.buddy ? 'yes' : 'no' });
     window.location.href = url;
   }
 

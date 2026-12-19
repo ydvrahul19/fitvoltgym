@@ -9,6 +9,6 @@ export default async function sitemap() {
   return [
     ...['', '/about', '/services', '/pricing', '/trainers', '/schedule', '/blog', '/contact', '/free-trial'].map(p => ({ url: base + p })),
     ...services.map(s => ({ url: `${base}/services/${s.slug}` })),
-    ...posts.map(p => ({ url: `${base}/blog/${p.id}`, lastModified: new Date(p.updated) })),
+    ...posts.map(p => ({ url: `${base}/blog/${p.id}`, lastModified: new Date(p.date + 'T12:00:00+05:30') })),
   ];
 }

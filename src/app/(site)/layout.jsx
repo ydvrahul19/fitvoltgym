@@ -2,6 +2,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FloatingContact from '@/components/FloatingContact';
 import TrialPopup from '@/components/TrialPopup';
+import Analytics from '@/components/Analytics';
 import { site } from '@/config/site';
 
 const jsonLd = {
@@ -25,6 +26,7 @@ export default function SiteLayout({ children }) {
       <Footer />
       <FloatingContact />
       <TrialPopup />
+      <Analytics />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
     </>
   );

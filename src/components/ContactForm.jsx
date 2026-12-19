@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Icon from './Icon';
+import { track } from './Analytics';
 import { site, whatsappLink } from '@/config/site';
 import { services } from '@/data/services';
 
@@ -39,6 +40,7 @@ export default function ContactForm() {
     ].filter(x => x !== null);
     const url = whatsappLink(lines.join('\n'));
     setLink(url);
+    track('generate_lead', { form: 'contact', program: f.program || 'none' });
     window.location.href = url; // opens the WhatsApp app on phones, WhatsApp Web on computers
   }
 
