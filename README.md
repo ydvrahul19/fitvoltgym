@@ -96,7 +96,7 @@ Vercel project → **Settings → Domains** → add e.g. `fitvoltgym.in` and fol
 Then set `NEXT_PUBLIC_SITE_URL` to it and redeploy.
 
 ## Google Analytics & Search Console
-- **Analytics:** add `NEXT_PUBLIC_GA_ID` (your `G-...` Measurement ID) in Vercel → Environment Variables (type: Config, Production), then redeploy.
+- **Analytics:** add `NEXT_PUBLIC_GA_ID` (your `G-...` Measurement ID, or the `GTM-...` Google tag ID) in Vercel → Environment Variables (type: Config, Production), then redeploy.
   The site also records these events: `whatsapp_click`, `call_click`, `directions_click`, and `generate_lead` (contact form / free-trial form).
 - **Search Console:** verify the domain with the TXT record Google gives you (add it in Hostinger DNS), then submit `sitemap.xml`.
 
