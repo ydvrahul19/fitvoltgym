@@ -5,14 +5,15 @@
 export const site = {
   name: 'FitVolt Gym',
   shortName: 'FitVolt',
-  tagline: 'Train hard. Recover smart. Get stronger every week.',
+  tagline: 'Power & Strength. Train hard, recover smart, get stronger every week.',
   description:
-    'FitVolt Gym in Kanakpura, Jaipur: a spacious gym with modern equipment, strength training, personal training, Zumba, yoga and group classes. Open 5 AM to 11 PM daily. Book a free trial on WhatsApp.',
+    'FitVolt Gym in Kanakpura, Jaipur: a spacious gym with modern equipment, strength training, personal training, Zumba, yoga and group classes. Open Monday to Saturday, 5 AM to 11 PM. Book a free trial on WhatsApp.',
 
   // WhatsApp and phone. Use the full number with country code and no + or spaces,
   // e.g. India: 91 + 10-digit mobile number.
   whatsapp: '918094285616',
-  phone: '+91 80942 85616',           // Shown on the site and used for the Call button
+  whatsappDisplay: '+91 80942 85616',
+  phone: '+91 73004 08437',           // Gym mobile: shown on the site and used for the Call buttons
   email: '',                          // Add your email to show it on the site, e.g. 'hello@fitvoltgym.in'
 
   address: {
@@ -21,11 +22,15 @@ export const site = {
     city: 'Jaipur',
     region: 'Rajasthan',
     pin: '302034',
-    mapQuery: 'FitVolt Gym, P.No 366, Vaishali West Rd, Kanakpura, Jaipur 302034', // What Google Maps searches for
+    mapQuery: 'FitVolt Gym, P.No 366, Vaishali West Rd, Kanakpura, Jaipur 302034',
+    mapLink: 'https://maps.app.goo.gl/TGMgbzd8Hb72hCoe9',  // "Get directions" button
+    // Google Maps embed (from Google Maps → Share → Embed a map → copy only the src="..." value)
+    mapEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3557.5802325280156!2d75.69696347588592!3d26.916814076644442!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396c4da38ce558ed%3A0x7af4103ac7bba23d!2sFitVolt%20Gym!5e0!3m2!1sen!2sin!4v1797666706230!5m2!1sen!2sin',
   },
 
   hours: [
-    { days: 'Monday to Sunday', time: '5:00 AM – 11:00 PM' },
+    { days: 'Monday to Saturday', time: '5:00 AM – 11:00 PM' },
+    { days: 'Sunday', time: 'Closed' },
   ],
 
   social: {
@@ -45,3 +50,6 @@ export function whatsappLink(message = `Hi ${site.name}! I'd like to know more a
 export const callLink = () => `tel:${String(site.phone).trim().startsWith('+') ? '+' : ''}${digits(site.phone)}`;
 
 export const trialMessage = `Hi ${site.name}! I'd like to book a FREE trial session. Please share available slots.`;
+
+// Launch offer shown in the top bar, pricing and free-trial pages. Set active: false to hide it.
+export const launchOffer = { active: true, title: 'Launch offer', text: 'First 50 members only', maxSave: '₹4,000' };

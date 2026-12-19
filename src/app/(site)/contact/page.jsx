@@ -6,7 +6,6 @@ import { site, whatsappLink, callLink } from '@/config/site';
 export const metadata = { title: 'Contact us', description: `Send an enquiry, call or WhatsApp ${site.name}.` };
 
 export default function Contact() {
-  const map = `https://www.google.com/maps?q=${encodeURIComponent(site.address.mapQuery)}&output=embed`;
   return (
     <>
       <PageHero title="Contact us" crumb="Contact" sub="Fill in the form and it goes straight to our WhatsApp. Or just call. We usually reply within minutes during opening hours." />
@@ -19,7 +18,7 @@ export default function Contact() {
           <div className="cinfo">
             <a className="cinfo-card" href={whatsappLink()} target="_blank" rel="noopener">
               <span className="ic wa"><Icon name="whatsapp" size={26} /></span>
-              <div><b>WhatsApp</b><span>{site.phone} · Tap to chat</span></div>
+              <div><b>WhatsApp</b><span>{site.whatsappDisplay} · Tap to chat</span></div>
             </a>
             <a className="cinfo-card" href={callLink()}>
               <span className="ic red"><Icon name="phone" size={22} /></span>
@@ -34,7 +33,7 @@ export default function Contact() {
             <div className="cinfo-card">
               <span className="ic"><Icon name="pin" size={22} /></span>
               <div><b>Address</b><span>{site.address.line1}<br />{site.address.line2}</span>
-                <a className="dir-link" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address.mapQuery)}`} target="_blank" rel="noopener">Get directions →</a></div>
+                <a className="dir-link" href={site.address.mapLink} target="_blank" rel="noopener">Get directions →</a></div>
             </div>
             <div className="cinfo-card">
               <span className="ic"><Icon name="clock" size={22} /></span>
@@ -45,7 +44,7 @@ export default function Contact() {
       </section>
       <section style={{ background: 'var(--bone)', paddingBottom: 'clamp(48px,7vw,96px)' }}>
         <div className="wrap">
-          <iframe className="map" src={map} title={`Map to ${site.name}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+          <iframe className="map" src={site.address.mapEmbed} title={`Map to ${site.name}`} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
         </div>
       </section>
     </>

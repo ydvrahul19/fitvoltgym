@@ -30,7 +30,7 @@ export const banners = [
     lines: ['Sweat more.', 'Stress less.'],
     text: 'Rowers, ropes, kettlebells and sleds in fast, fun, coach-led circuits.',
     cta: { label: 'Try a class free', message: "I'd like to try a HIIT / functional class." },
-    link: { href: '/schedule', label: 'See class times' },
+    link: { href: '/schedule', label: 'See activities' },
   },
   {
     ...photo(32695898),
@@ -44,9 +44,9 @@ export const banners = [
   {
     ...photo(40006615),
     alt: 'Woman running on a treadmill in a bright gym',
-    kicker: 'Open 5 AM – 11 PM, every day',
+    kicker: 'Open Mon – Sat, 5 AM – 11 PM',
     lines: ['Train on', 'your time.'],
-    text: 'Early morning or late night, the gym is open seven days a week in Kanakpura, Jaipur.',
+    text: 'Early morning or late night, Monday to Saturday in Kanakpura, Jaipur. Sessions are arranged around you.',
     cta: { label: 'WhatsApp us', message: "I'd like to visit the gym. What's the best time to come?" },
     link: { href: '/contact', label: 'Get directions' },
   },

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Icon from '@/components/Icon';
 import { CtaBand, PostCard, formatDate } from '@/components/ui';
+import TrialPass from '@/components/TrialPass';
 import { getPost, safeListPosts } from '@/lib/db';
 import { cleanHtml, readMinutes } from '@/lib/sanitize';
 import { site, whatsappLink } from '@/config/site';
@@ -51,6 +52,7 @@ export default async function Article({ params }) {
           </div>
         </div>
       </section>
+      <section className="sec trial-sec" style={{ paddingTop: 48, paddingBottom: 48 }}><div className="wrap"><TrialPass compact /></div></section>
       {more.length > 0 && (
         <section className="sec light" style={{ paddingTop: 0 }}>
           <div className="wrap">

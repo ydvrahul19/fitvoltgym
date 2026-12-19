@@ -3,10 +3,14 @@ import Icon from '@/components/Icon';
 import HeroSlider from '@/components/HeroSlider';
 import BmiCalculator from '@/components/BmiCalculator';
 import Coaches from '@/components/Coaches';
+import Plans from '@/components/Plans';
+import Benefits from '@/components/Benefits';
+import TrialPass from '@/components/TrialPass';
+import MapBlock from '@/components/MapBlock';
 import { SectionHead, CtaBand, Marquee, Faq, PostCard } from '@/components/ui';
 import { site, whatsappLink, callLink } from '@/config/site';
 import { services } from '@/data/services';
-import { plans, reasons, faqs } from '@/data/content';
+import { reasons, faqs } from '@/data/content';
 import { safeListPosts } from '@/lib/db';
 import { readMinutes } from '@/lib/sanitize';
 
@@ -21,15 +25,22 @@ export default async function Home() {
       <HeroSlider />
       <div className="wrap">
         <div className="hero-facts under-slider">
-          <div><Icon name="clock" /><p className="m0"><b>Open 7 days</b><span>{site.hours[0].time}</span></p></div>
+          <div><Icon name="clock" /><p className="m0"><b>Open Mon – Sat</b><span>{site.hours[0].time}</span></p></div>
           <div><Icon name="coach" /><p className="m0"><b>Coaches on the floor</b><span>Every hour we’re open</span></p></div>
-          <div><Icon name="group" /><p className="m0"><b>{services.length} programs</b><span>Strength to yoga</span></p></div>
-          <div><Icon name="flame" /><p className="m0"><b>First session free</b><span>Book on WhatsApp</span></p></div>
+          <div><Icon name="snow" /><p className="m0"><b>Steam &amp; ice bath</b><span>Recovery built in</span></p></div>
+          <Link href="/free-trial" className="fact-link"><Icon name="ticket" /><p className="m0"><b>First session free</b><span>Claim your trial pass →</span></p></Link>
         </div>
       </div>
       <div style={{ height: 48 }} />
 
-      <Marquee items={services.map(s => s.name)} />
+      <Marquee items={['Free trial session', 'Viva Fitness equipment', 'Steam bath', 'Ice bath', 'Buddy Program', 'Trekking', 'Box cricket', ...services.map(s => s.name)]} />
+
+      {/* FREE TRIAL PASS */}
+      <section className="sec trial-sec">
+        <div className="wrap">
+          <TrialPass />
+        </div>
+      </section>
 
       {/* PROGRAMS */}
       <section className="sec">
@@ -48,11 +59,19 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* BENEFITS */}
+      <section className="sec char">
+        <div className="wrap">
+          <SectionHead kicker="The FitVolt experience" title="More than a gym floor" sub="Premium imported equipment, real recovery and a community that gets you out of the house too." />
+          <Benefits title="What every member gets" sub="Included with every membership, whichever plan you pick." />
+        </div>
+      </section>
+
       {/* WHY US */}
       <section className="sec light">
         <div className="wrap split">
           <div>
-            <SectionHead kicker="Why train with us" title="Results come from coaching, not just equipment" light />
+            <SectionHead kicker="Why FitVolt" title="Power, strength and proper recovery" light />
             <div className="why-list">
               {reasons.map(r => (
                 <div className="why" key={r.title}>
@@ -64,15 +83,15 @@ export default async function Home() {
             </div>
           </div>
           <div className="bigstat">
-            <p className="display">Day one</p>
-            <p>Every new member starts with a free assessment: movement, strength and goals. Then you get a plan made for you, not a printout.</p>
+            <p className="display">Day one is free</p>
+            <p>Not sure yet? Come in for a free trial. Train with a coach, try the equipment and see the steam &amp; ice bath before you pay anything.</p>
             <ul className="ticks">
-              {['Body measurements & goal setting', 'Technique check on key movements', 'Your first 4-week plan', 'Simple nutrition starting points'].map(t => (
+              {['Coached workout at your level', 'Tour of the gym and recovery area', 'Goal chat with a coach', 'Launch-offer prices explained'].map(t => (
                 <li key={t}><Icon name="check" size={18} />{t}</li>
               ))}
             </ul>
             <div className="row-btns" style={{ marginTop: 28 }}>
-              <a className="btn btn-red" href={whatsappLink(`Hi ${site.name}! I'd like to book my free assessment.`)} target="_blank" rel="noopener">Book my assessment</a>
+              <Link className="btn btn-red" href="/free-trial"><Icon name="ticket" size={18} /> Book my free trial</Link>
             </div>
           </div>
         </div>
@@ -89,21 +108,9 @@ export default async function Home() {
       {/* PRICING */}
       <section className="sec light">
         <div className="wrap">
-          <SectionHead kicker="Memberships" title="Simple, honest pricing" sub="No joining fee. No hidden charges. Pick a plan, or ask us to tailor one." center light />
-          <div className="plans">
-            {plans.map(p => (
-              <div key={p.name} className={`plan ${p.featured ? 'hot' : ''}`}>
-                {p.featured && <span className="badge">Most popular</span>}
-                <h3>{p.name}</h3>
-                <p className="note">{p.note}</p>
-                <div className="price"><b>{p.price}</b><span>{p.period}</span></div>
-                <ul>{p.features.map(f => <li key={f}><Icon name="check" size={18} />{f}</li>)}</ul>
-                <a className={`btn ${p.featured ? 'btn-red' : 'btn-outline-ink'} btn-block`} target="_blank" rel="noopener"
-                  href={whatsappLink(`Hi ${site.name}! I'm interested in the ${p.name} membership (${p.price} ${p.period}).`)}>Join {p.name}</a>
-              </div>
-            ))}
-          </div>
-          <p style={{ textAlign: 'center', marginTop: 28 }}><Link href="/pricing" className="btn btn-outline-ink">See add-ons & personal training</Link></p>
+          <SectionHead kicker="Memberships" title="Launch offer prices" sub="Special prices for our first 50 members only. No hidden charges." center light />
+          <Plans showIncluded={false} />
+          <p style={{ textAlign: 'center', marginTop: 28 }}><Link href="/pricing" className="btn btn-outline-ink">Full pricing &amp; benefits</Link></p>
         </div>
       </section>
 
@@ -139,6 +146,14 @@ export default async function Home() {
             <p style={{ color: 'var(--mut-ink)' }}>Still unsure? Call us on <a href={callLink()}><b>{site.phone}</b></a> or send a WhatsApp message. We reply fast.</p>
           </div>
           <Faq items={faqs} />
+        </div>
+      </section>
+
+      {/* FIND US */}
+      <section className="sec">
+        <div className="wrap">
+          <SectionHead kicker="Find us" title="Visit FitVolt in Kanakpura" />
+          <MapBlock />
         </div>
       </section>
 

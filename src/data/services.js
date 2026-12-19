@@ -6,7 +6,7 @@ export const services = [
     name: 'Strength Training',
     short: 'Build real strength with barbells, dumbbells and smart progressive programming.',
     intro:
-      'Our strength floor is built around the basics that work: squats, deadlifts, presses and rows. Coaches teach you the technique, then plan your weights week by week so you keep getting stronger without guesswork.',
+      'Our strength floor is equipped with original imported Viva Fitness Premium Series machines and free weights, built around the basics that work: squats, deadlifts, presses and rows. Coaches teach you the technique, then plan your weights week by week so you keep getting stronger without guesswork.',
     benefits: ['Coached technique on every main lift', 'A written plan that progresses every week', 'Free weights, racks and platforms', 'Monthly strength check-ins'],
     who: 'Beginners who want to learn to lift safely, and regular lifters who have stopped making progress.',
     duration: '60 min sessions',
@@ -45,6 +45,17 @@ export const services = [
     duration: '45 min classes',
   },
   {
+    slug: 'recovery-wellness',
+    icon: 'snow',
+    name: 'Recovery & Wellness',
+    short: 'Steam bath and ice bath to relax, recover and come back stronger.',
+    intro:
+      'Training breaks you down; recovery builds you back up. FitVolt has a steam bath to relax tight muscles and an ice bath for cold-plunge recovery, so you feel fresher for your next session.',
+    benefits: ['Steam bath for relaxation', 'Ice bath for cold-plunge recovery', 'Clean, hygienic facilities', 'Great after heavy or long sessions'],
+    who: 'Every member, especially if you train hard or often. If you have a heart condition or blood-pressure issues, check with your doctor before using the steam or ice bath.',
+    duration: 'Before or after training',
+  },
+  {
     slug: 'yoga-mobility',
     icon: 'lotus',
     name: 'Yoga & Mobility',
@@ -62,7 +73,7 @@ export const services = [
     short: 'Fun, music-driven cardio classes that feel more like a party than a workout.',
     intro:
       'Dance your way to better fitness. Easy-to-follow routines, great music and a friendly group make it easy to show up and sweat, even on days you don’t feel like training.',
-    benefits: ['No dance experience needed', 'Great for heart health and stamina', 'Very social and fun', 'Morning and evening batches'],
+    benefits: ['No dance experience needed', 'Great for heart health and stamina', 'Very social and fun', 'Timing arranged to suit you'],
     who: 'Anyone who wants cardio that never feels boring.',
     duration: '45 min classes',
   },
@@ -81,10 +92,10 @@ export const services = [
     slug: 'group-classes',
     icon: 'group',
     name: 'Group Classes',
-    short: 'Coached group sessions every day, from strength circuits to core and stretch.',
+    short: 'Coached group sessions Monday to Saturday, from strength circuits to core and stretch.',
     intro:
-      'Train with a crew. Our timetable runs coached group sessions all day, so you can pick the time that suits you and still get expert guidance and a great atmosphere.',
-    benefits: ['Classes from early morning to late evening', 'Coach-led and beginner friendly', 'Included in most memberships', 'Train with a motivated community'],
+      'Train with a crew. There’s no rigid timetable: sessions are arranged as members come in, Monday to Saturday, so you can train at the time that suits you and still get expert guidance and a great atmosphere.',
+    benefits: ['Sessions Monday to Saturday, 5 AM – 11 PM', 'Coach-led and beginner friendly', 'Timing arranged as members come in', 'Train with a motivated community'],
     who: 'People who love training with others.',
     duration: '45–60 min classes',
   },

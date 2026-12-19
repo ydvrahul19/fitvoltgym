@@ -1,13 +1,11 @@
 import Link from 'next/link';
 import { site } from '@/config/site';
 
-// FitVolt logo: hexagon + lightning bolt mark with the gym name. Swap in your own logo file any time.
-export function LogoMark({ size = 36 }) {
+// FitVolt badge logo (public/images/logo-*.webp). Replace those files to change it.
+export function LogoMark({ size = 48, priority = false }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
-      <path d="M20 2l16 9v18l-16 9-16-9V11z" fill="#ff3d2e" />
-      <path d="M22.5 8L12 22.5h7l-2 9.5 11-15h-7.2z" fill="#0e0e10" />
-    </svg>
+    <img src={size > 128 ? '/images/logo-512.webp' : size > 64 ? '/images/logo-256.webp' : '/images/logo-128.webp'}
+      width={size} height={size} alt="" className="logo-mark" loading={priority ? 'eager' : 'lazy'} decoding="async" />
   );
 }
 
@@ -15,8 +13,8 @@ export default function Logo({ onClick }) {
   const [first, ...rest] = site.name.split(' ');
   return (
     <Link href="/" className="logo" onClick={onClick} aria-label={`${site.name} home`}>
-      <LogoMark />
-      <span className="logo-text"><b>{first}</b>{rest.length > 0 && <small>{rest.join(' ')}</small>}</span>
+      <LogoMark size={52} priority />
+      <span className="logo-text"><b>{first}</b>{rest.length > 0 && <small>{rest.join(' ')} · Power &amp; Strength</small>}</span>
     </Link>
   );
 }

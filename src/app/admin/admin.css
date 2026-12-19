@@ -5,7 +5,7 @@
 .adm-mut { color: var(--mut-ink); font-size: 14px; margin: 4px 0 0; }
 .abtn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1.5px solid #cfc9bc; background: #fff; color: var(--ink); font-weight: 700; font-size: 14px; cursor: pointer; text-decoration: none; }
 .abtn:hover { border-color: var(--ink); }
-.abtn.pri { background: var(--red); border-color: var(--red); color: #fff; }
+.abtn.pri { background: var(--red); border-color: var(--red); color: #160a02; }
 .abtn.pri:hover { background: var(--red2); }
 .abtn.ghost { background: transparent; border-color: transparent; }
 .abtn.ghost:hover { background: rgba(0, 0, 0, .06); }
@@ -74,7 +74,7 @@
 .adm-modal-box h2 { margin: 0; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 28px; }
 .adm-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
-.adm-login { display: grid; place-items: center; padding: 24px; background: radial-gradient(800px 400px at 80% 0%, #2a1210, transparent), var(--black); }
+.adm-login { display: grid; place-items: center; padding: 24px; background: radial-gradient(800px 400px at 80% 0%, #2a1708, transparent), var(--black); }
 .adm-login form { width: min(420px, 100%); background: var(--bone); border-radius: 22px; padding: clamp(24px, 5vw, 40px); display: grid; gap: 14px; }
 .adm-login h1 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 44px; margin: 6px 0 0; line-height: 1; }
 .adm-pw { position: relative; display: block; }
