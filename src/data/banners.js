@@ -45,9 +45,9 @@ export const banners = [
   {
     ...photo(40006615),
     alt: 'Woman running on a treadmill in a bright gym',
-    kicker: 'Open Mon – Sat, 5 AM – 11 PM',
+    kicker: 'Open 7 days, 5 AM – 11 PM',
     lines: ['Train on', 'your time.'],
-    text: 'Early morning or late night, Monday to Saturday in Kanakpura, Jaipur. Sessions are arranged around you.',
+    text: 'Early morning or late night, every day of the week in Kanakpura, Jaipur. Sessions are arranged around you.',
     cta: { label: 'WhatsApp us', message: 'visit' },
     link: { href: '/contact', label: 'Get directions' },
   },

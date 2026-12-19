@@ -13,7 +13,7 @@ export const metadata = {
 };
 
 const steps = [
-  ['ticket', 'Book in 30 seconds', 'Fill the form or tap WhatsApp. Pick any day Monday to Saturday, between 5 AM and 11 PM.'],
+  ['ticket', 'Book in 30 seconds', 'Fill the form or tap WhatsApp. Pick any day and a time between 5 AM and 11 PM.'],
   ['coach', 'Meet your coach', 'A short chat about your goal, fitness level and any past injuries.'],
   ['barbell', 'Train for real', 'A coached workout on our Viva Fitness Premium equipment, scaled to your level.'],
   ['snow', 'Recover & decide', 'See the steam bath and ice bath, get a plan suggestion, then join only if you love it.'],
@@ -38,7 +38,7 @@ export default function FreeTrial() {
             <ul className="trial-badges">
               <li><Icon name="check" size={18} /> No payment</li>
               <li><Icon name="check" size={18} /> No pressure</li>
-              <li><Icon name="check" size={18} /> Mon – Sat, 5 AM – 11 PM</li>
+              <li><Icon name="check" size={18} /> Open 7 days, 5 AM – 11 PM</li>
             </ul>
             <div className="row-btns">
               <a className="btn btn-wa btn-lg" href={whatsappLink(trialMessage)} target="_blank" rel="noopener"><Icon name="whatsapp" size={22} /> Quick book on WhatsApp</a>

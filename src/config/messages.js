@@ -15,7 +15,7 @@ export const messages = {
   buddyTrial: `${hi}
 We'd like to book a *FREE trial for 2 people* 👯 (Buddy Program).
 
-Please share the available slots (Mon – Sat). We're ready to start together! 💪`,
+Please share the available slots. We're ready to start together! 💪`,
 
   join: `${hi}
 I'm ready to join FitVolt! 🔥
@@ -39,7 +39,7 @@ Could you share how it works and the price? I'd also love to try a free session 
 
   serviceTrial: name => `${hi}
 I'd like to book a *FREE trial* for *${name}* ⚡
-Please share the available slots (Mon – Sat).`,
+Please share the available slots.`,
 
   personalTraining: `${hi}
 I'm interested in *personal training* with a coach 🏋️

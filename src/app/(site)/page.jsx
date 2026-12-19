@@ -2,7 +2,6 @@ import Link from 'next/link';
 import Icon from '@/components/Icon';
 import HeroSlider from '@/components/HeroSlider';
 import BmiCalculator from '@/components/BmiCalculator';
-import Coaches from '@/components/Coaches';
 import Plans from '@/components/Plans';
 import Benefits from '@/components/Benefits';
 import TrialPass from '@/components/TrialPass';
@@ -25,7 +24,7 @@ export default async function Home() {
       <HeroSlider />
       <div className="wrap">
         <div className="hero-facts under-slider">
-          <div><Icon name="clock" /><p className="m0"><b>Open Mon – Sat</b><span>{site.hours[0].time}</span></p></div>
+          <div><Icon name="clock" /><p className="m0"><b>Open 7 days</b><span>{site.hours[0].time}</span></p></div>
           <div><Icon name="coach" /><p className="m0"><b>Coaches on the floor</b><span>Every hour we’re open</span></p></div>
           <div><Icon name="snow" /><p className="m0"><b>Steam &amp; ice bath</b><span>Recovery built in</span></p></div>
           <Link href="/free-trial" className="fact-link"><Icon name="ticket" /><p className="m0"><b>First session free</b><span>Claim your trial pass →</span></p></Link>
@@ -111,17 +110,6 @@ export default async function Home() {
           <SectionHead kicker="Memberships" title="Launch offer prices" sub="Special prices for our first 50 members only. No hidden charges." center light />
           <Plans showIncluded={false} />
           <p style={{ textAlign: 'center', marginTop: 28 }}><Link href="/pricing" className="btn btn-outline-ink">Full pricing &amp; benefits</Link></p>
-        </div>
-      </section>
-
-      {/* TRAINERS */}
-      <section className="sec">
-        <div className="wrap">
-          <div className="split" style={{ alignItems: 'end', marginBottom: 40 }}>
-            <SectionHead kicker="Our team" title="Coaches who care about your progress" />
-            <p className="lead" style={{ margin: 0 }}>Friendly, experienced and always on the floor. Meet the people who’ll help you get there.</p>
-          </div>
-          <Coaches />
         </div>
       </section>
 

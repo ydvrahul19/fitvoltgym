@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { site } from '@/config/site';
 
 // FitVolt badge logo (public/images/logo-*.webp). Replace those files to change it.
@@ -12,9 +11,10 @@ export function LogoMark({ size = 48, priority = false }) {
 export default function Logo({ onClick }) {
   const [first, ...rest] = site.name.split(' ');
   return (
-    <Link href="/" className="logo" onClick={onClick} aria-label={`${site.name} home`}>
+    // Plain <a> (not Next's Link) on purpose: clicking the logo always loads the home page fresh, even when already on it.
+    <a href="/" className="logo" onClick={onClick} aria-label={`${site.name} home`}>
       <LogoMark size={52} priority />
       <span className="logo-text"><b>{first}</b>{rest.length > 0 && <small>{rest.join(' ')} · Power &amp; Strength</small>}</span>
-    </Link>
+    </a>
   );
 }

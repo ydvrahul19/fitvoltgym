@@ -22,8 +22,6 @@ export default function TrialForm() {
     if (f.phone.replace(/\D/g, '').length < 10) er.phone = 'Please enter a valid 10-digit number.';
     if (!f.slot) er.slot = 'Pick a time that suits you.';
     if (f.day === 'Pick a date' && !f.date) er.date = 'Choose a date.';
-    const chosen = f.day === 'Today' ? new Date() : f.day === 'Tomorrow' ? new Date(Date.now() + 864e5) : f.date ? new Date(f.date + 'T00:00') : null;
-    if (chosen && chosen.getDay() === 0) er[f.day === 'Pick a date' ? 'date' : 'day'] = 'We’re closed on Sundays. Please pick Monday to Saturday.';
     setErr(er);
     if (Object.keys(er).length) return;
     const when = f.day === 'Pick a date' ? new Date(f.date + 'T00:00').toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' }) : f.day;
@@ -67,7 +65,7 @@ export default function TrialForm() {
         <label className={`fld ${err.phone ? 'bad' : ''}`}><span>Phone *</span>
           <input id="tf-phone" type="tel" inputMode="tel" autoComplete="tel" value={f.phone} onChange={e => set('phone', e.target.value)} placeholder="10-digit mobile" />{err.phone && <em>{err.phone}</em>}</label>
       </div>
-      <fieldset className={`chipset ${err.day ? 'bad' : ''}`}><legend>When do you want to come? <small>(Mon – Sat)</small></legend>
+      <fieldset className={`chipset ${err.day ? 'bad' : ''}`}><legend>When do you want to come?</legend>
         {DAYS.map(d => <button type="button" key={d} aria-pressed={f.day === d} onClick={() => { set('day', d); setErr(x => ({ ...x, day: '' })); }}>{d}</button>)}
         {err.day && <em>{err.day}</em>}
         {f.day === 'Pick a date' && <label className={`fld ${err.date ? 'bad' : ''}`} style={{ flexBasis: '100%' }}><span className="sr">Date</span>

@@ -1,4 +1,3 @@
-// Coach names are sample content: replace with your own.
 
 // Launch-offer prices (from the FitVolt launch poster). "regular" is shown crossed out.
 export const plans = [
@@ -17,18 +16,11 @@ export const benefits = [
   { icon: 'buddy', title: 'Buddy Program', text: 'Train with a partner and stay consistent together.' },
   { icon: 'mountain', title: 'Trekking & box cricket', text: 'Community events and fun beyond the gym floor.' },
   { icon: 'coach', title: 'Coach guidance', text: 'Help with form, workouts and your goal, every visit.' },
-  { icon: 'clock', title: '5 AM – 11 PM', text: 'Open Monday to Saturday. Train when it suits you.' },
-];
-
-export const trainers = [
-  { name: 'Arjun Rao', role: 'Head Coach', focus: 'Strength & powerlifting', initials: 'AR', color: '#ff7a1a' },
-  { name: 'Meera Iyer', role: 'Senior Coach', focus: 'Weight loss & conditioning', initials: 'MI', color: '#f4f1ea' },
-  { name: 'Kabir Shah', role: 'Coach', focus: 'HIIT & functional training', initials: 'KS', color: '#ffb23e' },
-  { name: 'Ananya Das', role: 'Yoga Coach', focus: 'Yoga & mobility', initials: 'AD', color: '#7cc4ff' },
+  { icon: 'clock', title: '5 AM – 11 PM', text: 'Open 7 days a week. Train when it suits you.' },
 ];
 
 export const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-export const OPEN_DAYS = [0, 1, 2, 3, 4, 5]; // Monday–Saturday (Sunday off)
+export const ACTIVITY_DAYS = [0, 1, 2, 3, 4, 5]; // activities Monday–Saturday (gym itself is open every day)
 
 // Activities run Monday to Saturday. There is no fixed timetable: timing is arranged as members come in.
 export const activities = [
@@ -55,7 +47,7 @@ export const reasons = [
   { icon: 'barbell', title: 'Premium imported equipment', text: 'Original Viva Fitness Premium Series machines that feel smooth, safe and solid.' },
   { icon: 'snow', title: 'Steam & ice bath', text: 'Proper recovery built in, so you train harder and feel better.' },
   { icon: 'coach', title: 'Coaches on the floor', text: 'Help with form, plans and motivation whenever you train.' },
-  { icon: 'clock', title: 'Open 5 AM – 11 PM', text: 'Monday to Saturday, with sessions arranged around your time.' },
+  { icon: 'clock', title: 'Open 5 AM – 11 PM', text: 'Every day of the week, with sessions arranged around your time.' },
 ];
 
 export const faqs = [

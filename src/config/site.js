@@ -7,7 +7,7 @@ export const site = {
   shortName: 'FitVolt',
   tagline: 'Power & Strength. Train hard, recover smart, get stronger every week.',
   description:
-    'FitVolt Gym in Kanakpura, Jaipur: a spacious gym with modern equipment, strength training, personal training, Zumba, yoga and group classes. Open Monday to Saturday, 5 AM to 11 PM. Book a free trial on WhatsApp.',
+    'FitVolt Gym in Kanakpura, Jaipur: a spacious gym with modern equipment, strength training, personal training, Zumba, yoga and group classes. Open every day, 5 AM to 11 PM. Book a free trial on WhatsApp.',
 
   // WhatsApp and phone. Use the full number with country code and no + or spaces,
   // e.g. India: 91 + 10-digit mobile number.
@@ -29,8 +29,7 @@ export const site = {
   },
 
   hours: [
-    { days: 'Monday to Saturday', time: '5:00 AM – 11:00 PM' },
-    { days: 'Sunday', time: 'Closed' },
+    { days: 'Monday to Sunday', time: '5:00 AM – 11:00 PM' },
   ],
 
   social: {
@@ -53,7 +52,7 @@ export function whatsappLink(message = generalMessage) {
 export const callLink = () => `tel:${String(site.phone).trim().startsWith('+') ? '+' : ''}${digits(site.phone)}`;
 
 // Message for every "Free trial" button.
-export const trialMessage = `Hi ${site.name}! 👋\nI'd like to book my *FREE trial session* ⚡\n\nPlease share the available slots (Mon – Sat). Excited to train with you! 💪`;
+export const trialMessage = `Hi ${site.name}! 👋\nI'd like to book my *FREE trial session* ⚡\n\nPlease share the available slots. Excited to train with you! 💪`;
 
 // Launch offer shown in the top bar, pricing and free-trial pages. Set active: false to hide it.
 export const launchOffer = { active: true, title: 'Launch offer', text: 'First 50 members only', maxSave: '₹4,000' };

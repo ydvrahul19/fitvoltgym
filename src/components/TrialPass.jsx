@@ -23,7 +23,7 @@ export default function TrialPass({ compact = false }) {
         <span className="pass-price">100% FREE</span>
         <a className="btn btn-red btn-lg btn-block" href={whatsappLink(trialMessage)} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> Claim my pass</a>
         <Link className="pass-more" href="/free-trial">How the trial works →</Link>
-        <small>New visitors · Mon–Sat, {site.hours[0].time}</small>
+        <small>New visitors · Open every day, {site.hours[0].time}</small>
       </div>
     </div>
   );
