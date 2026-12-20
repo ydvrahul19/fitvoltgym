@@ -1,0 +1,87 @@
+/* Billing portal (uses the admin styles as a base) */
+.bl-brand { background: none; border: 0; color: inherit; cursor: pointer; padding: 0; }
+.bl .adm-wrap { max-width: 1180px; }
+.bl-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+.bl-stats > div { background: #fff; border: 1px solid var(--bone2); border-radius: 14px; padding: 14px 16px; display: grid; gap: 2px; }
+.bl-stats span { font-size: 13px; color: var(--mut-ink); font-weight: 600; }
+.bl-stats b { font-size: 24px; font-weight: 800; }
+.bl-stats small { color: var(--mut-ink); font-size: 12px; }
+.bl-stats .hl { background: var(--ink); color: var(--bone); border-color: var(--ink); }
+.bl-stats .hl span, .bl-stats .hl small { color: #c9c4b8; }
+.bl-stats .hl b { color: var(--red); }
+.bl-stats .warn b { color: #c62828; }
+.bl-soon { background: #fff4ec; border: 1.5px solid #ffc9a3; border-radius: 14px; padding: 14px 16px; margin-bottom: 20px; }
+.bl-soon h2 { margin: 0 0 8px; font-size: 17px; }
+.bl-soon h2 small { font-weight: 500; color: var(--mut-ink); font-size: 13px; }
+.bl-soon ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.bl-soon li { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 14px; }
+.bl-row-act { display: flex; gap: 6px; }
+.bl-tools { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.bl-tools input { flex: 1 1 280px; min-height: 46px; border: 1.5px solid #d6d1c5; border-radius: 10px; padding: 0 14px; font-size: 16px; background: #fff; }
+.bl-tools .adm-tabs button[aria-pressed='true'] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.bl-empty { background: #fff; border: 1px dashed #cfc9bc; border-radius: 14px; padding: 32px; text-align: center; }
+.bl-list { display: grid; gap: 8px; }
+.bl-card { display: grid; grid-template-columns: 120px 1.4fr 1.4fr 140px; gap: 12px; align-items: center; text-align: left; width: 100%;
+  background: #fff; border: 1px solid var(--bone2); border-radius: 12px; padding: 12px 16px; cursor: pointer; font: inherit; color: var(--ink); }
+.bl-card:hover { border-color: var(--ink); }
+.bl-card > span { display: grid; gap: 2px; min-width: 0; }
+.bl-card small { color: var(--mut-ink); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bl-card .no { font-weight: 800; }
+.bl-card .amt { text-align: right; }
+.bl-card .due { color: #c62828; font-weight: 700; }
+.bl-card .ok { color: #2e7d32; font-weight: 600; }
+
+.bl-form { padding-bottom: 40px; }
+.bl-sec { background: #fff; border: 1px solid var(--bone2); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+.bl-sec h2 { margin: 0 0 14px; font-size: 18px; }
+.bl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.bl label.bl-f { display: grid; gap: 6px; align-content: start; font-size: 14px; }
+.bl-f small { font-weight: 500; color: var(--mut-ink); font-size: 12.5px; }
+.bl-f em { font-style: normal; font-weight: 600; color: #c62828; font-size: 12.5px; }
+.bl-f.bad input, .bl-f.bad select, .bl-f.bad .bl-seg { border-color: #c62828 !important; }
+.bl select { min-height: 48px; border: 1.5px solid #d6d1c5; border-radius: 10px; padding: 0 10px; font-size: 16px; background: #fff; color: var(--ink); width: 100%; }
+.bl-seg { display: flex; border: 1.5px solid #d6d1c5; border-radius: 10px; overflow: hidden; min-height: 48px; }
+.bl-seg button { flex: 1; border: 0; background: #fff; font: inherit; font-weight: 700; cursor: pointer; color: var(--ink); }
+.bl-seg button + button { border-left: 1.5px solid #d6d1c5; }
+.bl-seg button[aria-checked='true'] { background: var(--ink); color: var(--bone); }
+.bl-note { margin: 12px 0 0; background: #eaf6ec; color: #1f5f2a; border-radius: 10px; padding: 10px 12px; font-size: 14px; font-weight: 600; }
+.bl-item { border: 1px dashed #d6d1c5; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+.bl-item-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; min-height: 30px; }
+.bl-sum { background: var(--ink); color: var(--bone); border-radius: 14px; padding: 16px 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 90px; }
+.bl-sum div { display: grid; gap: 2px; }
+.bl-sum span { color: #c9c4b8; font-size: 13px; }
+.bl-sum b { font-size: 18px; }
+.bl-sum .big b { color: var(--red); font-size: 24px; }
+.bl-sum .big.due b { color: #ff8a80; }
+
+.bl-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.abtn.wa { background: #25d366; border-color: #25d366; color: #06301a; }
+.bl-badge { padding: 8px 14px; border-radius: 999px; font-weight: 800; font-size: 14px; }
+.bl-badge.ok { background: #e3f4e6; color: #2e7d32; }
+.bl-badge.due { background: #fde7e7; color: #c62828; }
+.bl-detail { display: grid; grid-template-columns: 1fr; gap: 18px; }
+@media (min-width: 900px) { .bl-detail { grid-template-columns: 360px 1fr; align-items: start; } }
+.bl-facts { background: #fff; border: 1px solid var(--bone2); border-radius: 14px; padding: 18px; }
+.bl-facts dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 0; font-size: 14px; }
+.bl-facts dt { color: var(--mut-ink); font-weight: 600; }
+.bl-facts dd { margin: 0; font-weight: 600; word-break: break-word; }
+.bl-facts dd.due { color: #c62828; }
+.bl-linknote { margin-top: 16px; font-size: 13px; }
+.bl-linknote code { word-break: break-all; font-size: 12px; }
+.bl-hist { margin-top: 16px; border-top: 1px solid var(--bone2); padding-top: 12px; font-size: 13.5px; }
+.bl-hist h3 { margin: 0 0 6px; font-size: 15px; }
+.bl-hist p { margin: 4px 0; }
+.bl-pdf { width: 100%; height: 80vh; min-height: 640px; border: 1px solid var(--bone2); border-radius: 14px; background: #fff; }
+
+@media (max-width: 760px) {
+  .bl-stats { grid-template-columns: 1fr 1fr; }
+  .bl-stats .hl { grid-column: 1 / -1; }
+  .bl-stats b { font-size: 20px; }
+  .bl-card { grid-template-columns: 1fr auto; }
+  .bl-card .no { grid-column: 1 / -1; display: flex; gap: 8px; align-items: baseline; }
+  .bl-card .what { grid-column: 1; }
+  .bl-card .amt { grid-row: 2 / span 2; grid-column: 2; }
+  .bl-sum { grid-template-columns: 1fr 1fr; }
+  .bl-sum .big { grid-column: 1 / -1; }
+  .bl-actions .abtn { flex: 1 1 calc(50% - 8px); }
+}

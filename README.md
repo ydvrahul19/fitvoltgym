@@ -112,3 +112,15 @@ Without `DATABASE_URL` the blog uses `.data/posts.json` on your computer. To use
 Next.js 16 (App Router), React 19, plain CSS (`src/app/globals.css`), self-hosted fonts (Anton + Inter),
 Neon Postgres, Vercel Blob, `sanitize-html` for blog HTML. SEO: page titles and descriptions, Open Graph,
 `sitemap.xml`, `robots.txt`, and gym schema data for Google.
+
+## Billing portal (member bills)
+
+Open **/billing** (for example https://www.fitvoltgym.com/billing). It uses the same login as /admin
+(`ADMIN_USER` / `ADMIN_PASSWORD` in Vercel). Bills are saved in the same Neon Postgres database as the blog.
+
+- You type the **member ID** yourself. Typing an existing ID fills in that member's details.
+- Pick the membership plan: price, launch discount and expiry date are filled in for you (all editable). One membership per bill.
+- Payment: Cash or Card. Every bill is paid in full.
+- Every bill gets an automatic number (FV-1001, FV-1002 …) and a private link `/bill/<code>` that opens the PDF any time.
+- Download the PDF, send it to the member on WhatsApp, edit, renew, or export all bills to Excel (CSV).
+- Change bill details (terms, GSTIN, bill number prefix, plan prices) in `src/config/billing.js`.
