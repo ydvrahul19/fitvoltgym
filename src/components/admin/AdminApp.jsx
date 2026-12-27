@@ -46,7 +46,11 @@ export default function AdminApp() {
     catch (e) { if (!handleAuth(e)) toast(e.message); }
   }
 
-  async function logout() { try { await api('/api/logout', { method: 'POST' }); } catch {} setMe(null); setPosts([]); setView('list'); }
+  async function logout() {
+    setMsg('Signing out…');
+    try { await fetch('/api/logout', { method: 'POST', credentials: 'same-origin', cache: 'no-store' }); } catch {}
+    window.location.replace('/admin');  // full reload so nothing from the old session stays on screen
+  }
 
   if (me === undefined) return <div className="adm-load">Loading…</div>;
   if (!me) return <Login onIn={u => setMe(u)} msg={msg} />;

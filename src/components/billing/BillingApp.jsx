@@ -57,7 +57,11 @@ export default function BillingApp() {
   useEffect(() => { if (me) load(); }, [me]);
   useEffect(() => { window.scrollTo(0, 0); }, [view]);
 
-  async function logout() { try { await api('/api/logout', { method: 'POST' }); } catch {} setMe(null); setBills([]); setView({ name: 'list' }); }
+  async function logout() {
+    setMsg('Signing out…');
+    try { await fetch('/api/logout', { method: 'POST', credentials: 'same-origin', cache: 'no-store' }); } catch {}
+    window.location.replace('/billing');  // full reload so nothing from the old session stays on screen
+  }
 
   if (me === undefined) return <div className="adm-load">Loading…</div>;
   if (!me) return <Login onIn={setMe} msg={msg} />;
@@ -72,7 +76,7 @@ export default function BillingApp() {
           <button className="adm-brand bl-brand" onClick={() => setView({ name: 'list' })}><LogoMark size={36} /> Billing</button>
           <nav>
             <button className="abtn pri sm" onClick={() => setView({ name: 'form' })}>+ New bill</button>
-            <button className="abtn ghost sm" onClick={logout}>Sign out</button>
+            <button className="abtn ghost sm" type="button" onClick={logout}>Sign out</button>
           </nav>
         </div>
       </header>

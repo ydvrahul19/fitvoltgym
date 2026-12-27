@@ -29,6 +29,9 @@ export function makeSession(username) {
   return { name: COOKIE, value: `${payload}.${sign(payload)}`, options: { httpOnly: true, sameSite: 'lax', secure: !!process.env.VERCEL, path: '/', maxAge: MAX_AGE } };
 }
 
+// Clears the sign-in cookie using the same settings it was created with (needed by some browsers, e.g. Safari).
+export const clearSession = () => ({ name: COOKIE, value: '', options: { httpOnly: true, sameSite: 'lax', secure: !!process.env.VERCEL, path: '/', maxAge: 0, expires: new Date(0) } });
+
 export function userFromToken(token) {
   if (!token) return null;
   const i = token.lastIndexOf('.');

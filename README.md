@@ -124,3 +124,9 @@ Open **/billing** (for example https://www.fitvoltgym.com/billing). It uses the 
 - Every bill gets an automatic number (FV-1001, FV-1002 …) and a private link `/bill/<code>` that opens the PDF any time.
 - Download the PDF, send it to the member on WhatsApp, edit, renew, or export all bills to Excel (CSV).
 - Change bill details (terms, GSTIN, bill number prefix, plan prices) in `src/config/billing.js`.
+
+## Body report converter
+
+Open **/body-report**. A visitor picks a smart scale report PDF and gets it back with the FitVolt header
+(Fitelo header and the "Transform your body…" section removed). Everything runs inside the visitor's browser:
+the PDF is never uploaded to the server and nothing is saved. Code: `src/lib/reportConvert.js`.

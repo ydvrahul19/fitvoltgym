@@ -1,8 +1,11 @@
 import { NextResponse } from 'next/server';
-import { COOKIE } from '@/lib/auth';
+import { clearSession } from '@/lib/auth';
 
-export async function POST() {
-  const res = NextResponse.json({ ok: true });
-  res.cookies.set(COOKIE, '', { path: '/', maxAge: 0 });
+function signOut() {
+  const res = NextResponse.json({ ok: true }, { headers: { 'Cache-Control': 'no-store' } });
+  const c = clearSession();
+  res.cookies.set(c.name, c.value, c.options);
   return res;
 }
+export const POST = signOut;
+export const GET = signOut;
