@@ -673,7 +673,8 @@ html.menu-open .fab { display: none; }
 .rpt-name { display: grid; gap: 2px; min-width: 0; }
 .rpt-name b { overflow-wrap: anywhere; }
 .rpt-name span { font-size: 14px; color: #5c5851; }
-.rpt-act { display: flex; gap: 8px; }
+.rpt-act { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 560px) { .rpt-act { width: 100%; } .rpt-act .btn { flex: 1 1 auto; } }
 .rpt-act .btn { min-height: 42px; padding: 0 18px; font-size: 14px; }
 .rpt-clear { justify-self: start; background: none; border: 0; color: #5c5851; text-decoration: underline; cursor: pointer; font: inherit; padding: 4px 0; }
 .rpt-note { margin: 0; font-size: 14px; color: #5c5851; background: #f3eee6; border-radius: 12px; padding: 12px 14px; }
