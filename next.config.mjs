@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
-  serverExternalPackages: ['@react-pdf/renderer'],
+  serverExternalPackages: ['@react-pdf/renderer', 'exceljs'],
   // Fonts and logo used inside the bill PDFs
   outputFileTracingIncludes: {
     '/api/bills/[id]/pdf': ['./src/fonts/**'],
@@ -22,6 +22,7 @@ const nextConfig = {
       },
       { source: '/admin', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
       { source: '/billing', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+      { source: '/enquiries', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
     ];
   },
 };

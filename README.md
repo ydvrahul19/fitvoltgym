@@ -130,3 +130,12 @@ Open **/billing** (for example https://www.fitvoltgym.com/billing). It uses the 
 Open **/body-report**. A visitor picks a smart scale report PDF and gets it back with the FitVolt header
 (Fitelo header and the "Transform your body…" section removed). Everything runs inside the visitor's browser:
 the PDF is never uploaded to the server and nothing is saved. Code: `src/lib/reportConvert.js`.
+
+## Enquiry management (admin + staff)
+
+Open **/enquiries**. Saved in the same Neon database (table `enquiries`).
+- **Admin** (ADMIN_USER / ADMIN_PASSWORD): add, edit (inline, saves automatically) and delete enquiries.
+- **Staff** (STAFF_USER / STAFF_PASSWORD in Vercel): view only. Staff cannot open billing or the blog editor.
+  Staff login stays off until both variables are set.
+- **Download Excel**: same layout as the sheet, with dropdowns, colours, filters and a live Follow-up Alert. CSV also available.
+- Change dropdown options, colours and staff names in `src/config/enquiries.js`.
