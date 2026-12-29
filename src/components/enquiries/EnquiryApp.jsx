@@ -17,7 +17,7 @@ export default function EnquiryApp() {
   const [rows, setRows] = useState([]);
   const [loaded, setLoaded] = useState(false);
   const [msg, setMsg] = useState('');
-  const [adding, setAdding] = useState(false);
+  const [form, setForm] = useState(null); // { existing?, focusFollow? }
   const t = useRef();
   const editing = useRef(false);
 
@@ -81,9 +81,9 @@ export default function EnquiryApp() {
     } catch { toast('Import failed. Please check your connection.'); }
   }
   async function remove(row) {
-    if (!window.confirm(`Delete enquiry ${row.enquiryId} (${row.name})? This cannot be undone.`)) return;
-    try { await api(`/api/enquiries/${row.id}`, { method: 'DELETE' }); setRows(rs => rs.filter(r => r.id !== row.id)); toast('Enquiry deleted'); }
-    catch (e) { if (!authErr(e)) toast(e.message); }
+    if (!window.confirm(`Delete enquiry ${row.enquiryId} (${row.name})? This cannot be undone.`)) return false;
+    try { await api(`/api/enquiries/${row.id}`, { method: 'DELETE' }); setRows(rs => rs.filter(r => r.id !== row.id)); toast('Enquiry deleted'); return true; }
+    catch (e) { if (!authErr(e)) toast(e.message); return false; }
   }
 
   return (
@@ -99,9 +99,12 @@ export default function EnquiryApp() {
         </div>
       </header>
       <main className="enq-main">
-        <Sheet rows={rows} loaded={loaded} admin={admin} onSave={save} onDelete={remove} onAdd={() => setAdding(true)} onImport={importFile} editing={editing} />
+        <Sheet rows={rows} loaded={loaded} admin={admin} onSave={save} onDelete={remove} onAdd={() => setForm({})} onOpen={(e, focusFollow) => setForm({ existing: e, focusFollow })} onImport={importFile} editing={editing} />
       </main>
-      {adding && <AddForm onClose={() => setAdding(false)} onSaved={e => { setRows(rs => [...rs, e]); setAdding(false); toast(`Enquiry ${e.enquiryId} added`); }} authErr={authErr} rows={rows} />}
+      {form && <EnquiryForm key={form.existing?.id || 'new'} existing={form.existing} readOnly={!admin} focusFollow={form.focusFollow} rows={rows} authErr={authErr}
+        onClose={() => setForm(null)}
+        onDelete={async e => { if (await remove(e)) setForm(null); }}
+        onSaved={(e, edit) => { setRows(rs => edit ? rs.map(r => (r.id === e.id ? e : r)) : [...rs, e]); setForm(null); toast(edit ? `${e.enquiryId} saved` : `Enquiry ${e.enquiryId} added`); }} />}
       <div className={`adm-toast ${msg ? 'on' : ''}`} role="status">{msg}</div>
     </div>
   );
@@ -144,7 +147,7 @@ function Pill({ k, v }) {
   return <span className="enq-pill" style={c ? { color: c[1], background: c[2] } : undefined}>{v}</span>;
 }
 
-function Sheet({ rows, loaded, admin, onSave, onDelete, onAdd, onImport, editing }) {
+function Sheet({ rows, loaded, admin, onSave, onDelete, onAdd, onOpen, onImport, editing }) {
   const fileRef = useRef(null);
   const [q, setQ] = useState('');
   const [status, setStatus] = useState('');
@@ -182,7 +185,7 @@ function Sheet({ rows, loaded, admin, onSave, onDelete, onAdd, onImport, editing
             <button className="abtn pri" onClick={onAdd}>+ Add enquiry</button>
           </span>
         )
-          : <p className="adm-mut">You can view enquiries. Only the admin can add or change them.</p>}
+          : <p className="adm-mut">You can view enquiries. Tap an Enquiry ID to see all details. Only the admin can add or change them.</p>}
       </div>
 
       <div className="enq-kpis">
@@ -221,23 +224,24 @@ function Sheet({ rows, loaded, admin, onSave, onDelete, onAdd, onImport, editing
           <tbody>
             {!loaded ? <tr><td colSpan={columns.length + 1} className="enq-msg">Loading enquiries…</td></tr>
               : list.length === 0 ? <tr><td colSpan={columns.length + 1} className="enq-msg">{rows.length ? 'No enquiries match these filters.' : admin ? 'No enquiries yet. Click “+ Add enquiry” to add the first one.' : 'No enquiries yet.'}</td></tr>
-              : list.map(r => <Row key={r.id} r={r} admin={admin} onSave={onSave} onDelete={onDelete} staffList={staffList} editing={editing} today={t} />)}
+              : list.map(r => <Row key={r.id} r={r} admin={admin} onSave={onSave} onDelete={onDelete} onOpen={onOpen} staffList={staffList} editing={editing} today={t} />)}
           </tbody>
         </table>
       </div>
-      <p className="adm-mut enq-foot">{list.length} of {rows.length} enquiries shown. {admin ? 'Changes save automatically.' : 'This list refreshes every minute.'}</p>
+      <p className="adm-mut enq-foot">{list.length} of {rows.length} enquiries shown. {admin ? 'Click an Enquiry ID to edit everything, or a Follow-up Alert to change the follow-up date. Changes in the table save automatically.' : 'This list refreshes every minute.'}</p>
     </>
   );
 }
 
-function Row({ r, admin, onSave, onDelete, staffList, editing, today }) {
+function Row({ r, admin, onSave, onDelete, onOpen, staffList, editing, today }) {
   const alert = followUpAlert(r, today);
   const [as, ab] = alertStyle[alert] || alertStyle[''];
   return (
     <tr>
       {columns.map(c => {
-        if (c.key === 'enquiryId') return <td key={c.key} className="c id">{r.enquiryId}</td>;
-        if (c.key === 'alert') return <td key={c.key} className="c alert" style={{ color: as, background: ab }}>{alert}</td>;
+        if (c.key === 'enquiryId') return <td key={c.key} className="c id"><button type="button" className="enq-idbtn" onClick={() => onOpen(r)} title={admin ? 'Open and edit everything' : 'Open details'}>{r.enquiryId}</button></td>;
+        if (c.key === 'alert') return <td key={c.key} className="c alert" style={{ color: as, background: ab }}>{admin
+          ? <button type="button" className="enq-alertbtn" onClick={() => onOpen(r, true)} title="Change the follow-up date">{alert || 'Set date'}</button> : alert}</td>;
         if (!admin) {
           if (c.type === 'select') return <td key={c.key} className="c"><Pill k={c.key} v={r[c.key]} /></td>;
           if (c.type === 'date') return <td key={c.key} className="c">{dmy(r[c.key])}</td>;
@@ -282,19 +286,31 @@ function Cell({ c, r, onSave, staffList, editing }) {
   );
 }
 
-// ---------- add form (admin) ----------
-function AddForm({ onClose, onSaved, authErr, rows }) {
-  const [f, setF] = useState(blank);
+// ---------- add / edit / view form ----------
+const addDays = (iso, n) => { const [y, m, d] = iso.split('-').map(Number); const t = new Date(y, m - 1, d + n); return `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`; };
+
+function EnquiryForm({ existing, readOnly, focusFollow, onClose, onSaved, onDelete, authErr, rows }) {
+  const [f, setF] = useState(() => existing ? fields(existing) : blank());
   const [errs, setErrs] = useState({});
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
+  const followRef = useRef(null);
   const set = (k, v) => setF(x => ({ ...x, [k]: v }));
-  useEffect(() => { const k = e => e.key === 'Escape' && onClose(); window.addEventListener('keydown', k); document.documentElement.classList.add('menu-open'); return () => { window.removeEventListener('keydown', k); document.documentElement.classList.remove('menu-open'); }; }, []);
+  const edit = !!existing, ro = !!readOnly;
+  useEffect(() => {
+    const k = e => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', k); document.documentElement.classList.add('menu-open');
+    if (focusFollow && !ro) setTimeout(() => { followRef.current?.scrollIntoView({ block: 'center' }); followRef.current?.focus(); }, 50);
+    return () => { window.removeEventListener('keydown', k); document.documentElement.classList.remove('menu-open'); };
+  }, []);
 
-  const dup = f.phone.replace(/\D/g, '').length >= 10 && rows.find(r => r.phone.replace(/\D/g, '').slice(-10) === f.phone.replace(/\D/g, '').slice(-10));
+  const dup = !ro && f.phone.replace(/\D/g, '').length >= 10 && rows.find(r => r.id !== existing?.id && r.phone.replace(/\D/g, '').slice(-10) === f.phone.replace(/\D/g, '').slice(-10));
+  const t = today();
+  const alert = followUpAlert(f, t);
 
   async function submit(e) {
     e.preventDefault();
+    if (ro) return;
     const x = {};
     if (!f.date) x.date = 'Pick a date';
     if (!f.name.trim()) x.name = 'Enter the name';
@@ -304,38 +320,65 @@ function AddForm({ onClose, onSaved, authErr, rows }) {
     setErrs(x);
     if (Object.keys(x).length) { setTimeout(() => document.querySelector('.enq-form .bad input, .enq-form .bad select')?.focus(), 0); return; }
     setBusy(true); setErr('');
-    try { const { enquiry } = await api('/api/enquiries', { method: 'POST', body: f }); onSaved(enquiry); }
-    catch (e2) { if (!authErr(e2)) setErr(e2.message); }
+    try {
+      const { enquiry } = await api(edit ? `/api/enquiries/${existing.id}` : '/api/enquiries', { method: edit ? 'PUT' : 'POST', body: f });
+      onSaved(enquiry, edit);
+    } catch (e2) { if (!authErr(e2)) setErr(e2.message); }
     finally { setBusy(false); }
   }
 
-  const L = (k, label, input, req) => <label className={`bl-f ${errs[k] ? 'bad' : ''}`}>{label}{req ? ' *' : ''}{input}{errs[k] && <em>{errs[k]}</em>}</label>;
-  const S = (k, label, req) => L(k, label, <select value={f[k]} onChange={e => set(k, e.target.value)}><option value="">{req ? 'Choose…' : '—'}</option>{options[k].map(o => <option key={o[0]}>{o[0]}</option>)}</select>, req);
+  const L = (k, label, input, req) => <label className={`bl-f ${errs[k] ? 'bad' : ''}`}>{label}{req && !ro ? ' *' : ''}{input}{errs[k] && <em>{errs[k]}</em>}</label>;
+  const S = (k, label, req) => L(k, label, <select value={f[k]} disabled={ro} onChange={e => set(k, e.target.value)}><option value="">{req ? 'Choose…' : '—'}</option>{options[k].map(o => <option key={o[0]}>{o[0]}</option>)}</select>, req);
+  const I = (k, props = {}) => <input value={f[k]} readOnly={ro} onChange={e => set(k, e.target.value)} {...props} />;
+  const title = ro ? `Enquiry ${existing.enquiryId}` : edit ? `Edit ${existing.enquiryId}` : 'Add enquiry';
+  const [as, ab] = alertStyle[alert] || alertStyle[''];
 
   return (
-    <div className="enq-modal" role="dialog" aria-modal="true" aria-label="Add enquiry" onMouseDown={e => e.target === e.currentTarget && onClose()}>
-      <form className="enq-form bl" onSubmit={submit} noValidate>
-        <div className="enq-form-h"><h2>Add enquiry</h2><button type="button" className="abtn ghost sm" onClick={onClose}>Close</button></div>
+    <div className="enq-modal" role="dialog" aria-modal="true" aria-label={title} onMouseDown={e => e.target === e.currentTarget && onClose()}>
+      <form className={`enq-form bl ${ro ? 'ro' : ''}`} onSubmit={submit} noValidate>
+        <div className="enq-form-h">
+          <h2>{title}{edit && alert ? <span className="enq-alert-tag" style={{ color: as, background: ab }}>{alert}</span> : null}</h2>
+          <button type="button" className="abtn ghost sm" onClick={onClose}>Close</button>
+        </div>
+
+        <div className={`enq-follow ${focusFollow ? 'hl' : ''}`}>
+          {L('nextFollowUp', 'Next follow-up date', <input ref={followRef} type="date" value={f.nextFollowUp} readOnly={ro} onChange={e => set('nextFollowUp', e.target.value)} />)}
+          {!ro && (
+            <div className="enq-quick" aria-label="Quick follow-up dates">
+              {[['Today', 0], ['Tomorrow', 1], ['+3 days', 3], ['+1 week', 7]].map(([l, n]) =>
+                <button type="button" key={l} className={f.nextFollowUp === addDays(t, n) ? 'on' : ''} onClick={() => set('nextFollowUp', addDays(t, n))}>{l}</button>)}
+              {f.nextFollowUp && <button type="button" onClick={() => set('nextFollowUp', '')}>Clear</button>}
+            </div>
+          )}
+          {S('status', 'Enquiry status', true)}
+          <p className="enq-follow-note">Follow-up alert: <b style={{ color: as === '#fff' ? ab : as }}>{alert || 'No date set'}</b>. It changes by itself from the date and status{CLOSED.includes(f.status) ? ' (Converted / Not Interested = Closed)' : ''}.</p>
+        </div>
+
         <div className="bl-grid">
-          {L('date', 'Enquiry date', <input type="date" value={f.date} onChange={e => set('date', e.target.value)} />, true)}
-          {L('name', 'Full name', <input value={f.name} onChange={e => set('name', e.target.value)} maxLength={80} autoFocus />, true)}
-          {L('phone', 'Phone number', <input value={f.phone} onChange={e => set('phone', e.target.value)} inputMode="tel" maxLength={15} />, true)}
-          {L('email', 'Email', <input type="email" value={f.email} onChange={e => set('email', e.target.value)} maxLength={120} />)}
+          {L('date', 'Enquiry date', <input type="date" value={f.date} readOnly={ro} onChange={e => set('date', e.target.value)} />, true)}
+          {L('name', 'Full name', I('name', { maxLength: 80, autoFocus: !edit }), true)}
+          {L('phone', 'Phone number', I('phone', { inputMode: 'tel', maxLength: 15 }), true)}
+          {L('email', 'Email', I('email', { type: 'email', maxLength: 120 }))}
           {S('gender', 'Gender')}
-          {L('age', 'Age', <input value={f.age} onChange={e => set('age', e.target.value.replace(/\D/g, '').slice(0, 3))} inputMode="numeric" />)}
+          {L('age', 'Age', <input value={f.age} readOnly={ro} onChange={e => set('age', e.target.value.replace(/\D/g, '').slice(0, 3))} inputMode="numeric" />)}
           {S('leadSource', 'Lead source', true)}
           {S('goal', 'Fitness goal', true)}
           {S('plan', 'Interested plan', true)}
           {S('batch', 'Preferred batch')}
-          {L('staff', 'Assigned staff', <><input list="enq-staff-add" value={f.staff} onChange={e => set('staff', e.target.value)} maxLength={40} /><datalist id="enq-staff-add">{[...new Set([...staffNames, ...rows.map(r => r.staff).filter(Boolean)])].map(s => <option key={s} value={s} />)}</datalist></>)}
+          {L('staff', 'Assigned staff', <>{I('staff', { list: 'enq-staff-add', maxLength: 40 })}<datalist id="enq-staff-add">{[...new Set([...staffNames, ...rows.map(r => r.staff).filter(Boolean)])].map(s => <option key={s} value={s} />)}</datalist></>)}
           {S('trial', 'Trial booked')}
-          {L('nextFollowUp', 'Next follow-up', <input type="date" value={f.nextFollowUp} onChange={e => set('nextFollowUp', e.target.value)} />)}
-          {S('status', 'Enquiry status', true)}
         </div>
-        {L('notes', 'Notes', <input value={f.notes} onChange={e => set('notes', e.target.value)} maxLength={500} />)}
-        {dup && <p className="bl-note warn">This phone number is already in the list as {dup.enquiryId} ({dup.name}). You can still add it.</p>}
+        {L('notes', 'Notes', <textarea rows={3} value={f.notes} readOnly={ro} onChange={e => set('notes', e.target.value)} maxLength={500} />)}
+        {dup && <p className="bl-note warn">This phone number is already in the list as {dup.enquiryId} ({dup.name}).</p>}
+        {edit && existing.updated ? <p className="adm-mut enq-upd">Last changed {new Date(existing.updated).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}{existing.updatedBy ? ` by ${existing.updatedBy}` : ''}.</p> : null}
         <p className="adm-err" role="alert">{err}</p>
-        <div className="enq-form-f"><button className="abtn pri" disabled={busy}>{busy ? 'Saving…' : 'Add enquiry'}</button><button type="button" className="abtn ghost" onClick={onClose}>Cancel</button></div>
+        <div className="enq-form-f">
+          {ro ? <button type="button" className="abtn pri" onClick={onClose}>Close</button> : <>
+            <button className="abtn pri" disabled={busy}>{busy ? 'Saving…' : edit ? 'Save changes' : 'Add enquiry'}</button>
+            <button type="button" className="abtn ghost" onClick={onClose}>Cancel</button>
+            {edit && <button type="button" className="abtn ghost danger enq-form-del" onClick={() => onDelete(existing)}>Delete</button>}
+          </>}
+        </div>
       </form>
     </div>
   );

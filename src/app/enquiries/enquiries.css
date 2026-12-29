@@ -64,3 +64,20 @@
 .adm.enq .enq-table td { padding: 4px 6px; height: 38px; }
 .adm.enq .enq-table td:has(input), .adm.enq .enq-table td:has(select) { padding: 3px 4px; }
 .enq-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.enq-idbtn { background: none; border: 0; font: inherit; font-weight: 800; color: #3d4a7a; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 6px 4px; }
+.enq-idbtn:hover { color: var(--red2); }
+.enq-alertbtn { background: none; border: 0; font: inherit; font-weight: 800; color: inherit; cursor: pointer; width: 100%; min-height: 30px; text-decoration: underline dotted; text-underline-offset: 3px; }
+.enq-table td.alert:has(.enq-alertbtn) { padding: 0; }
+.enq-alert-tag { margin-left: 10px; font-size: 13px; padding: 3px 10px; border-radius: 999px; vertical-align: middle; font-family: inherit; }
+.enq-follow { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(200px, 1fr); gap: 10px 14px; background: #fff; border: 1px solid #e3e5ee; border-radius: 14px; padding: 14px; }
+.enq-follow.hl { border-color: #3d4a7a; box-shadow: 0 0 0 3px rgba(61,74,122,.12); }
+.enq-quick { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; grid-column: 1; }
+.enq-quick button { border: 1.5px solid #c5cae0; background: #fff; color: #3d4a7a; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.enq-quick button.on { background: #3d4a7a; color: #fff; border-color: #3d4a7a; }
+.enq-follow > label:nth-of-type(2) { grid-column: 2; grid-row: 1; }
+.enq-follow-note { grid-column: 1 / -1; margin: 0; font-size: 13px; color: #5c5851; }
+.enq-form textarea { width: 100%; border: 1.5px solid #d6d1c5; border-radius: 10px; padding: 10px 14px; font: inherit; font-size: 16px; background: #fff; color: var(--ink); resize: vertical; }
+.enq-form.ro input, .enq-form.ro select, .enq-form.ro textarea { background: #f7f5f0; color: var(--ink); opacity: 1; }
+.enq-form-del { margin-left: auto; }
+.enq-upd { margin: 0; font-size: 13px; }
+@media (max-width: 640px) { .enq-follow { grid-template-columns: 1fr; } .enq-follow > label:nth-of-type(2) { grid-column: 1; grid-row: auto; } .enq-quick { grid-column: 1; } }
