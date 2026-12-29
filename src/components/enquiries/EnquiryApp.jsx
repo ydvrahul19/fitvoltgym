@@ -101,7 +101,7 @@ export default function EnquiryApp() {
       <main className="enq-main">
         <Sheet rows={rows} loaded={loaded} admin={admin} onSave={save} onDelete={remove} onAdd={() => setForm({})} onOpen={(e, focusFollow) => setForm({ existing: e, focusFollow })} onImport={importFile} editing={editing} />
       </main>
-      {form && <EnquiryForm key={form.existing?.id || 'new'} existing={form.existing} readOnly={!admin} focusFollow={form.focusFollow} rows={rows} authErr={authErr}
+      {form && admin && <EnquiryForm key={form.existing?.id || 'new'} existing={form.existing} readOnly={!admin} focusFollow={form.focusFollow} rows={rows} authErr={authErr}
         onClose={() => setForm(null)}
         onDelete={async e => { if (await remove(e)) setForm(null); }}
         onSaved={(e, edit) => { setRows(rs => edit ? rs.map(r => (r.id === e.id ? e : r)) : [...rs, e]); setForm(null); toast(edit ? `${e.enquiryId} saved` : `Enquiry ${e.enquiryId} added`); }} />}
@@ -185,7 +185,7 @@ function Sheet({ rows, loaded, admin, onSave, onDelete, onAdd, onOpen, onImport,
             <button className="abtn pri" onClick={onAdd}>+ Add enquiry</button>
           </span>
         )
-          : <p className="adm-mut">You can view enquiries. Tap an Enquiry ID to see all details. Only the admin can add or change them.</p>}
+          : <p className="adm-mut">You can view enquiries. Only the admin can add or change them.</p>}
       </div>
 
       <div className="enq-kpis">
@@ -239,7 +239,8 @@ function Row({ r, admin, onSave, onDelete, onOpen, staffList, editing, today }) 
   return (
     <tr>
       {columns.map(c => {
-        if (c.key === 'enquiryId') return <td key={c.key} className="c id"><button type="button" className="enq-idbtn" onClick={() => onOpen(r)} title={admin ? 'Open and edit everything' : 'Open details'}>{r.enquiryId}</button></td>;
+        if (c.key === 'enquiryId') return <td key={c.key} className="c id">{admin
+          ? <button type="button" className="enq-idbtn" onClick={() => onOpen(r)} title="Open and edit everything">{r.enquiryId}</button> : r.enquiryId}</td>;
         if (c.key === 'alert') return <td key={c.key} className="c alert" style={{ color: as, background: ab }}>{admin
           ? <button type="button" className="enq-alertbtn" onClick={() => onOpen(r, true)} title="Change the follow-up date">{alert || 'Set date'}</button> : alert}</td>;
         if (!admin) {
