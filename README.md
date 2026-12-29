@@ -137,5 +137,6 @@ Open **/enquiries**. Saved in the same Neon database (table `enquiries`).
 - **Admin** (ADMIN_USER / ADMIN_PASSWORD): add, edit (inline, saves automatically) and delete enquiries.
 - **Staff** (STAFF_USER / STAFF_PASSWORD in Vercel): view only. Staff cannot open billing or the blog editor.
   Staff login stays off until both variables are set.
+- **Import Excel / CSV** (admin): add many enquiries at once from a sheet with the same column names. Rows already in the list (same name + phone) are skipped.
 - **Download Excel**: same layout as the sheet, with dropdowns, colours, filters and a live Follow-up Alert. CSV also available.
 - Change dropdown options, colours and staff names in `src/config/enquiries.js`.

@@ -122,3 +122,24 @@ export async function deleteEnquiry(id) {
   await writeFile(db);
   return db.rows.length !== n;
 }
+
+// ---------- import (Excel / CSV) ----------
+// rows: array of objects keyed by our field names. Skips rows already in the list (same phone + name).
+export async function importEnquiries(rows, by) {
+  const existing = await listEnquiries();
+  const seen = new Set(existing.map(e => `${e.phone.replace(/\D/g, '').slice(-10)}|${e.name.toLowerCase()}`));
+  const result = { added: 0, skipped: 0, errors: [] };
+  for (const { line, data } of rows) {
+    try {
+      const clean = cleanEnquiry(data);
+      const key = `${clean.phone.replace(/\D/g, '').slice(-10)}|${clean.name.toLowerCase()}`;
+      if (seen.has(key)) { result.skipped++; continue; }
+      await createEnquiry(clean, by);
+      seen.add(key); result.added++;
+    } catch (e) {
+      if (!e.status) throw e;
+      result.errors.push(`Row ${line}: ${e.message}`);
+    }
+  }
+  return result;
+}

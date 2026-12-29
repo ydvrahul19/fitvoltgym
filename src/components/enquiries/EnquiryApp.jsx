@@ -63,6 +63,23 @@ export default function EnquiryApp() {
       return false;
     }
   }
+  async function importFile(file) {
+    if (!file) return;
+    toast('Importing…');
+    const fd = new FormData(); fd.append('file', file);
+    try {
+      const res = await fetch('/api/enquiries/import', { method: 'POST', body: fd, credentials: 'same-origin' });
+      const d = await res.json().catch(() => ({}));
+      if (res.status === 401) { setSession(null); return; }
+      if (!res.ok) { toast(d.error || 'Import failed.'); return; }
+      await load(true);
+      const parts = [`${d.added} added`];
+      if (d.skipped) parts.push(`${d.skipped} already in the list`);
+      if (d.errors?.length) parts.push(`${d.errors.length} with problems`);
+      toast('Import done: ' + parts.join(', ') + '.');
+      if (d.errors?.length) window.alert('These rows were not added:\n\n' + d.errors.slice(0, 30).join('\n'));
+    } catch { toast('Import failed. Please check your connection.'); }
+  }
   async function remove(row) {
     if (!window.confirm(`Delete enquiry ${row.enquiryId} (${row.name})? This cannot be undone.`)) return;
     try { await api(`/api/enquiries/${row.id}`, { method: 'DELETE' }); setRows(rs => rs.filter(r => r.id !== row.id)); toast('Enquiry deleted'); }
@@ -82,7 +99,7 @@ export default function EnquiryApp() {
         </div>
       </header>
       <main className="enq-main">
-        <Sheet rows={rows} loaded={loaded} admin={admin} onSave={save} onDelete={remove} onAdd={() => setAdding(true)} editing={editing} />
+        <Sheet rows={rows} loaded={loaded} admin={admin} onSave={save} onDelete={remove} onAdd={() => setAdding(true)} onImport={importFile} editing={editing} />
       </main>
       {adding && <AddForm onClose={() => setAdding(false)} onSaved={e => { setRows(rs => [...rs, e]); setAdding(false); toast(`Enquiry ${e.enquiryId} added`); }} authErr={authErr} rows={rows} />}
       <div className={`adm-toast ${msg ? 'on' : ''}`} role="status">{msg}</div>
@@ -127,7 +144,8 @@ function Pill({ k, v }) {
   return <span className="enq-pill" style={c ? { color: c[1], background: c[2] } : undefined}>{v}</span>;
 }
 
-function Sheet({ rows, loaded, admin, onSave, onDelete, onAdd, editing }) {
+function Sheet({ rows, loaded, admin, onSave, onDelete, onAdd, onImport, editing }) {
+  const fileRef = useRef(null);
   const [q, setQ] = useState('');
   const [status, setStatus] = useState('');
   const [alert, setAlert] = useState('');
@@ -157,7 +175,13 @@ function Sheet({ rows, loaded, admin, onSave, onDelete, onAdd, editing }) {
     <>
       <div className="enq-title">
         <h1>FitVolt Gym — Enquiry Management</h1>
-        {admin ? <button className="abtn pri" onClick={onAdd}>+ Add enquiry</button>
+        {admin ? (
+          <span className="enq-acts">
+            <button className="abtn" onClick={() => fileRef.current?.click()} title="Add many enquiries from an Excel or CSV file">Import Excel / CSV</button>
+            <input ref={fileRef} type="file" accept=".xlsx,.csv" hidden onChange={e => { onImport(e.target.files[0]); e.target.value = ''; }} />
+            <button className="abtn pri" onClick={onAdd}>+ Add enquiry</button>
+          </span>
+        )
           : <p className="adm-mut">You can view enquiries. Only the admin can add or change them.</p>}
       </div>
 

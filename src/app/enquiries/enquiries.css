@@ -63,3 +63,4 @@
 .adm.enq .enq-table input.enq-in[type=number] { text-align: center; }
 .adm.enq .enq-table td { padding: 4px 6px; height: 38px; }
 .adm.enq .enq-table td:has(input), .adm.enq .enq-table td:has(select) { padding: 3px 4px; }
+.enq-acts { display: flex; gap: 8px; flex-wrap: wrap; }
